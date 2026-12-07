@@ -56,6 +56,30 @@ export function linuxSerialVendors(ports: readonly string[], sysRoot = '/sys/cla
   return vendors;
 }
 
+/** ESP32-based products on Espressif's vendor ID that are not AgentDeck boards
+ * ("vid:pid", lowercase hex). Holding their port open blocks their own tools. */
+export const FOREIGN_USB_DEVICES: ReadonlySet<string> = new Set([
+  '303a:82f2', // CharaChorder CCB S2 (Forge Trackball)
+]);
+
+/**
+ * Linux: ports whose USB vendor:product is in FOREIGN_USB_DEVICES.
+ * Unreadable sysfs → not foreign.
+ * @internal Exported for testing only
+ */
+export function linuxForeignSerialPorts(ports: readonly string[], sysRoot = '/sys/class/tty'): Set<string> {
+  const foreign = new Set<string>();
+  for (const port of ports) {
+    try {
+      const usb = dirname(realpathSync(join(sysRoot, basename(port), 'device')));
+      const vid = readFileSync(join(usb, 'idVendor'), 'utf8').trim().toLowerCase();
+      const pid = readFileSync(join(usb, 'idProduct'), 'utf8').trim().toLowerCase();
+      if (FOREIGN_USB_DEVICES.has(`${vid}:${pid}`)) foreign.add(port);
+    } catch { /* unknown */ }
+  }
+  return foreign;
+}
+
 /** macOS USB vendor reads have two lifetimes: callers stop waiting at the
  * deadline, but the subprocess slot stays occupied until the child closes.
  * In particular, child.killed only means a signal was sent, not that it exited.

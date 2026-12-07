@@ -21,7 +21,7 @@ import { ips10RosterIndices } from './ips10-roster.js';
  */
 
 import { exec, execFile } from 'child_process';
-import { SerialVendorDiscovery } from './esp32-serial-vendors.js';
+import { linuxForeignSerialPorts, SerialVendorDiscovery } from './esp32-serial-vendors.js';
 export { parseIoregSerialVendors } from './esp32-serial-vendors.js';
 import {
   open as openFile,
@@ -888,8 +888,16 @@ async function detectESP32Ports(): Promise<string[]> {
     const ports = output.trim().split('\n').filter(Boolean);
 
     // Filter to ESP32 patterns, exclude known non-ESP32
+    const foreign = platform === 'linux' ? linuxForeignSerialPorts(ports) : new Set<string>();
     const candidates = ports.filter(port => {
       if (EXCLUDE_PATTERNS.some(p => p.test(port))) return false;
+      if (foreign.has(port)) {
+        if (!skippedForeignPorts.has(port)) {
+          skippedForeignPorts.add(port);
+          log(`ESP32 serial ${port} skipped: known non-AgentDeck USB device`);
+        }
+        return false;
+      }
       return ESP32_PORT_PATTERNS.some(p => p.test(port));
     });
     if (candidates.length === 0) {
