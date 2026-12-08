@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import { BrowserMediaBridge, isExtensionOrigin } from '../browser-media-bridge.js';
-import { isBrowserPlayer } from '../media-mpris.js';
+import { browserFamily, isBrowserPlayer } from '../media-mpris.js';
 
 const PORT = 47399;
 const open = (origin: string) => new Promise<WebSocket>((resolve, reject) => {
@@ -18,6 +18,29 @@ describe('browser media bridge', () => {
     expect(isExtensionOrigin(undefined)).toBe(false);
     expect(isBrowserPlayer('firefox.instance_1_42')).toBe(true);
     expect(isBrowserPlayer('plezy')).toBe(false);
+  });
+
+  it('keeps a Firefox page off a Chromium player (Grayjay publishes MPRIS as chromium)', async () => {
+    expect(browserFamily('firefox.instance_1_42')).toBe('firefox');
+    expect(browserFamily('chromium.instance34')).toBe('chromium');
+    expect(browserFamily('plezy')).toBeUndefined();
+    const bridge = new BrowserMediaBridge(() => {}, () => {}, PORT);
+    bridge.start();
+    await tick();
+    try {
+      const ws = await open('moz-extension://x');
+      ws.send(JSON.stringify({ type: 'state', rate: 1, playing: true, title: 'v', position: 2, duration: 3, at: Date.now() }));
+      await tick();
+      expect(bridge.rate('firefox')).toBe(1);
+      expect(bridge.media(Date.now(), 'firefox')?.lengthMs).toBe(3000);
+      expect(bridge.rate('chromium')).toBeUndefined();
+      expect(bridge.media(Date.now(), 'chromium')).toBeUndefined();
+      expect(bridge.setRate(2, 'chromium')).toBe(false);
+      expect(bridge.seek(1000, 'chromium')).toBe(false);
+      ws.close();
+    } finally {
+      bridge.stop();
+    }
   });
 
   it('reads the playing page speed and sets it', async () => {

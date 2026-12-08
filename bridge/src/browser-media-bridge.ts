@@ -22,8 +22,16 @@ import { WebSocketServer, type WebSocket } from 'ws';
 export const BROWSER_BRIDGE_PORT = 47392;
 const ORIGINS = ['moz-extension://', 'chrome-extension://'];
 
+/** Which browser engine a page lives in: its extension's origin, an MPRIS player's name. */
+export type BrowserFamily = 'firefox' | 'chromium';
+
+export function originFamily(origin: string | undefined): BrowserFamily {
+  return origin?.startsWith('moz-extension://') ? 'firefox' : 'chromium';
+}
+
 interface Client {
   ws: WebSocket;
+  family: BrowserFamily;
   rate: number | null;
   playing: boolean;
   title: string;
@@ -69,8 +77,8 @@ export class BrowserMediaBridge {
       this.server = null;
     });
     server.on('listening', () => this.log(`[agentdeck] browser media bridge on ws://127.0.0.1:${this.port}`));
-    server.on('connection', (ws) => {
-      const client: Client = { ws, rate: null, playing: false, title: '', position: null, duration: null, at: 0, updated: Date.now() };
+    server.on('connection', (ws, req) => {
+      const client: Client = { ws, family: originFamily(req.headers.origin), rate: null, playing: false, title: '', position: null, duration: null, at: 0, updated: Date.now() };
       this.clients.add(client);
       ws.on('message', (data) => {
         let msg: { type?: unknown; rate?: unknown; playing?: unknown; title?: unknown;
@@ -99,24 +107,28 @@ export class BrowserMediaBridge {
     this.clients.clear();
   }
 
-  /** The page the speed acts on: playing first, most recently changed first. */
-  private current(): Client | undefined {
+  /**
+   * The page the speed acts on: playing first, most recently changed first.
+   * With a family, only pages in that browser: a Firefox tab must not stand in
+   * for a Chromium-based app (Grayjay) that publishes MPRIS as `chromium`.
+   */
+  private current(family?: BrowserFamily): Client | undefined {
     let best: Client | undefined;
     for (const c of this.clients) {
-      if (c.rate === null) continue;
+      if (c.rate === null || (family && c.family !== family)) continue;
       if (!best || (c.playing && !best.playing) || (c.playing === best.playing && c.updated > best.updated)) best = c;
     }
     return best;
   }
 
   /** Speed of the current page's media; undefined without one. */
-  rate(): number | undefined {
-    return this.current()?.rate ?? undefined;
+  rate(family?: BrowserFamily): number | undefined {
+    return this.current(family)?.rate ?? undefined;
   }
 
   /** Speed, state and (0.3.0+) position of the current page's media. */
-  media(now = Date.now()): PageMedia | undefined {
-    const c = this.current();
+  media(now = Date.now(), family?: BrowserFamily): PageMedia | undefined {
+    const c = this.current(family);
     if (!c || c.rate === null) return undefined;
     const m: PageMedia = { rate: c.rate, playing: c.playing };
     if (c.position !== null) {
@@ -128,8 +140,8 @@ export class BrowserMediaBridge {
   }
 
   /** Seeks the current page; false without one that reports its position (pre-0.3.0). */
-  seek(positionMs: number): boolean {
-    const c = this.current();
+  seek(positionMs: number, family?: BrowserFamily): boolean {
+    const c = this.current(family);
     if (!c || c.position === null) return false;
     try {
       c.ws.send(JSON.stringify({ type: 'seek', position: Math.round(positionMs) / 1000 }));
@@ -141,8 +153,8 @@ export class BrowserMediaBridge {
     return true;
   }
 
-  setRate(rate: number): boolean {
-    const c = this.current();
+  setRate(rate: number, family?: BrowserFamily): boolean {
+    const c = this.current(family);
     if (!c) return false;
     try {
       c.ws.send(JSON.stringify({ type: 'set_rate', rate: Math.round(rate * 1000) / 1000 }));

@@ -10,6 +10,7 @@
  */
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import type { BrowserFamily } from './browser-media-bridge.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -145,19 +146,25 @@ export function worthSending(prev: MediaStateMessage | undefined, prevAt: number
 }
 
 /** Browsers: MPRIS says 1x, fixed; the speed comes from the page via the extension. */
-const BROWSERS = ['firefox', 'librewolf', 'floorp', 'zen', 'chromium', 'chrome', 'google-chrome', 'brave', 'vivaldi', 'edge'];
+const FIREFOX = ['firefox', 'librewolf', 'floorp', 'zen'];
+const CHROMIUM = ['chromium', 'chrome', 'google-chrome', 'brave', 'vivaldi', 'edge'];
+/** Engine of a browser player; undefined for other players. CEF/Electron apps (Grayjay) also show as `chromium`. */
+export function browserFamily(instance: string): BrowserFamily | undefined {
+  const name = playerLabel(instance).toLowerCase();
+  return FIREFOX.includes(name) ? 'firefox' : CHROMIUM.includes(name) ? 'chromium' : undefined;
+}
 export function isBrowserPlayer(instance: string): boolean {
-  return BROWSERS.includes(playerLabel(instance).toLowerCase());
+  return browserFamily(instance) !== undefined;
 }
 // Range offered for a page (Firefox mutes audio above 4x).
 const PAGE_MIN_RATE = 0.25, PAGE_MAX_RATE = 4;
 
 /** The browser extension bridge (browser-media-bridge.ts), as far as the watcher needs it. */
 export interface PageRate {
-  rate(): number | undefined;
-  setRate(rate: number): boolean;
-  media?(): { rate: number; positionMs?: number; lengthMs?: number } | undefined;
-  seek?(positionMs: number): boolean;
+  rate(family?: BrowserFamily): number | undefined;
+  setRate(rate: number, family?: BrowserFamily): boolean;
+  media?(now?: number, family?: BrowserFamily): { rate: number; positionMs?: number; lengthMs?: number } | undefined;
+  seek?(positionMs: number, family?: BrowserFamily): boolean;
 }
 
 export class MediaWatcher {
@@ -188,13 +195,14 @@ export class MediaWatcher {
   }
 
   private applyPageRate(p: MprisPlayer): void {
-    const rate = this.page?.rate();
+    const family = browserFamily(p.instance);
+    const rate = this.page?.rate(family);
     if (rate === undefined) return;
     p.rate = rate;
     p.minRate = PAGE_MIN_RATE;
     p.maxRate = PAGE_MAX_RATE;
     // Firefox's MPRIS reports no length and a near-zero position for pages.
-    const m = this.page?.media?.();
+    const m = this.page?.media?.(Date.now(), family);
     if (m?.lengthMs !== undefined) p.lengthMs = m.lengthMs;
     if (m?.positionMs !== undefined) p.positionMs = m.positionMs;
   }
@@ -307,8 +315,9 @@ export class MediaWatcher {
       if (p.minRate >= p.maxRate) return;
       const rate = !value ? Math.min(Math.max(1, p.minRate), p.maxRate)
         : stepRate(p.rate, Number(value) > 0 ? 1 : -1, p.minRate, p.maxRate);
-      if (isBrowserPlayer(target) && this.page?.rate() !== undefined) {
-        if (this.page.setRate(rate)) p.rate = rate;
+      const family = browserFamily(target);
+      if (family && this.page?.rate(family) !== undefined) {
+        if (this.page.setRate(rate, family)) p.rate = rate;
         this.publish(true);
         return;
       }
@@ -321,12 +330,13 @@ export class MediaWatcher {
       await this.repoll();
       return;
     }
-    if ((action === 'seek' || action === 'seek_by') && Number.isFinite(value) && isBrowserPlayer(target)
-        && this.page?.media?.()?.positionMs !== undefined) {
+    const family = browserFamily(target);
+    if ((action === 'seek' || action === 'seek_by') && Number.isFinite(value) && family
+        && this.page?.media?.(Date.now(), family)?.positionMs !== undefined) {
       const p = this.shown!;
       const raw = action === 'seek' ? Number(value) : this.shownPositionMs(Date.now()) + Number(value);
       const ms = Math.max(0, p.lengthMs ? Math.min(raw, p.lengthMs) : raw);
-      if (this.page.seek?.(ms)) {
+      if (this.page.seek?.(ms, family)) {
         p.positionMs = Math.round(ms);
         this.publish(true);
         return;
