@@ -10,6 +10,7 @@ final class OpenCodeObserverSetup: ObservableObject {
     static let shared = OpenCodeObserverSetup()
     private let defaults: UserDefaults
     private let access: HermesReceiverSettings.FolderAccess
+    private let bundled: () throws -> OpenCodeObserverFiles
     private static let bookmarkKey = "prefs.openCodeObserverBookmark"
     private static let pathKey = "prefs.openCodeObserverPath"
     @Published private(set) var selectedPath: String?
@@ -18,19 +19,25 @@ final class OpenCodeObserverSetup: ObservableObject {
     @Published private(set) var port: UInt16?
     var hasSelection: Bool { defaults.data(forKey: Self.bookmarkKey) != nil }
 
-    init(defaults: UserDefaults = .standard, access: HermesReceiverSettings.FolderAccess = .init()) {
+    init(defaults: UserDefaults = .standard, access: HermesReceiverSettings.FolderAccess = .init(),
+         bundled: @escaping () throws -> OpenCodeObserverFiles = { try OpenCodeObserverFiles.bundled() }) {
         self.defaults = defaults
         self.access = access
+        self.bundled = bundled
         selectedPath = defaults.string(forKey: Self.pathKey)
     }
 
     func localReceiverChanged(port: UInt16?) {
         self.port = port.flatMap { $0 > 0 ? $0 : nil }
         guard let port = self.port, hasSelection else { return }
-        perform { folder in
-            let files = try OpenCodeObserverFiles.bundled()
+        perform { [bundled] folder in
+            let files = try bundled()
             if try files.isInstalled(in: folder) {
-                try files.updateReceiver(port: port, in: folder)
+                // An installed observer is ours and unedited (`checked`), so it
+                // follows the app's bundled version: OpenCode 2.x rejects the
+                // pre-v8 plugin at load, and a port-only refresh left App
+                // Store users on it after an app update (2026-11-25).
+                try files.install(port: port, in: folder)
                 return "Receiver saved on port \(port). OpenCode activity confirms event delivery."
             }
             return "Folder selected. Install the observer when ready."
@@ -70,14 +77,14 @@ final class OpenCodeObserverSetup: ObservableObject {
     func install() {
         guard let port else { message = "Waiting for this Mac’s local receiver."; return }
         perform { folder in
-            try OpenCodeObserverFiles.bundled().install(port: port, in: folder)
+            try bundled().install(port: port, in: folder)
             return "Observer saved on port \(port). New OpenCode processes load the updated plugin; received activity confirms it is active."
         }
     }
 
     func remove() {
         perform { folder in
-            try OpenCodeObserverFiles.bundled().remove(in: folder)
+            try bundled().remove(in: folder)
             return "Observer files removed. Already-running OpenCode processes keep their loaded plugin until they exit."
         }
         if !hasError {
@@ -112,7 +119,7 @@ final class OpenCodeObserverSetup: ObservableObject {
 }
 
 struct OpenCodeObserverFiles {
-    struct Payload: Decodable { let source: String; let cliSHA256: String; let pluginFilename: String; let receiverFilename: String; let owner: String }
+    struct Payload: Decodable { let source: String; let cliSHA256: String; let pluginFilename: String; let receiverFilename: String; let owner: String; var tuiSource: String? = nil }
     struct Failure: LocalizedError {
         let errorDescription: String?
         init(_ message: String) { errorDescription = message }
@@ -176,9 +183,32 @@ struct OpenCodeObserverFiles {
         data.append(0x0a)
         try data.write(to: folder.appendingPathComponent(receiverName), options: .atomic)
     }
+    private func windowObserver(in folder: URL, install: Bool) throws {
+        guard let text = payload.tuiSource else { return }
+        let dir = folder.appendingPathComponent("agentdeck-window", isDirectory: true)
+        if install {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        } else if !FileManager.default.fileExists(atPath: dir.path) { return }
+        try Self.validateDirectory(dir)
+        let url = dir.appendingPathComponent("tui.ts")
+        let expected = Data(text.utf8)
+        if let data = try read("tui.ts", in: dir) {
+            guard data == expected else { throw Failure("The OpenCode window observer was edited. Its files were preserved.") }
+            if !install {
+                try FileManager.default.removeItem(at: url)
+                if try FileManager.default.contentsOfDirectory(atPath: dir.path).isEmpty {
+                    // rmdir fails if another writer has put a file in the directory.
+                    _ = rmdir(dir.path)
+                }
+            }
+        } else if install {
+            try expected.write(to: url, options: .withoutOverwriting)
+        }
+    }
     func install(port: UInt16, in folder: URL) throws {
         guard port > 0 else { throw Failure("The local receiver is not ready.") }
         let (old, config) = try checked(in: folder)
+        try windowObserver(in: folder, install: true)
         var object = config ?? ["owner": payload.owner]
         object["port"] = Int(port)
         object["installedSHA256"] = Self.hash(source)
@@ -200,6 +230,7 @@ struct OpenCodeObserverFiles {
     }
     func remove(in folder: URL) throws {
         let (plugin, config) = try checked(in: folder)
+        try windowObserver(in: folder, install: false)
         if plugin != nil { try FileManager.default.removeItem(at: folder.appendingPathComponent(pluginName)) }
         if config != nil { try FileManager.default.removeItem(at: folder.appendingPathComponent(receiverName)) }
     }

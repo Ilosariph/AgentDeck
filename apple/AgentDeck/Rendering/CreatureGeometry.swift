@@ -13,7 +13,7 @@
 // origin changes, re-port (or confirm no visual impact) and bump its pin in the
 // same commit. Note: Kotlin-side parser workarounds (e.g. normalizeSvgArcFlags)
 // don't change path geometry and only need a pin bump.
-// SYNC-HASH android/app/src/main/kotlin/dev/agentdeck/terrarium/CreatureGeometry.kt d2814a37171c40b66ea48baeae8371257c70bb8f
+// SYNC-HASH android/app/src/main/kotlin/dev/agentdeck/terrarium/CreatureGeometry.kt 559e318bae0e09941ddd0e3e5caa89c8d0b1f4eb
 // SYNC-HASH android/app/src/main/kotlin/dev/agentdeck/terrarium/creature/CloudCreature.kt ccf91203a69099cabb8b8968052c253201377dfe
 // Tucked Hermes body/tag visibility is mirrored by HermesCreature, outside these canonical paths.
 // SYNC-HASH android/app/src/main/kotlin/dev/agentdeck/terrarium/creature/OpenCodeCreature.kt 7c6f735b24dcf1803b351b58336d27886a6d146f
@@ -243,34 +243,50 @@ struct CanonicalCreatureView: View {
     var monochrome: Bool = false
 
     var body: some View {
-        Canvas { context, canvasSize in
-            if agentType == "hermes" {
-                Self.drawHermesMermaid(context, canvasSize, headColor: color)
-                return
-            }
-            guard let creature = CreatureGeometry.creature(for: agentType) else { return }
-            let rect = CGRect(origin: .zero, size: canvasSize)
-            let transform = CreatureGeometry.fitTransform(viewBox: creature.viewBox, in: rect)
-            let canonical = CreatureBrandFeatures.canonical(agentType)
-            let largeMonochrome = monochrome && min(canvasSize.width, canvasSize.height) >= CreatureBrandFeatures.monochromeMinimumSize
-            let bodyColor = largeMonochrome && CreatureBrandFeatures.monochromeLightBodyAgents.contains(canonical) ? DesignTokens.Tide.s50 : color
-            context.drawLayer { layerCtx in
-                for layer in creature.layers {
-                    let transformed = layer.path.applying(transform)
-                    switch layer.role {
-                    case .fill:
-                        layerCtx.fill(transformed, with: .color(bodyColor))
-                    case .evenOddFill:
-                        layerCtx.fill(transformed, with: .color(bodyColor), style: FillStyle(eoFill: true))
+        Group {
+            if SessionBrand.shouldUseOfficialColorImage(agentType: agentType, tint: color, monochrome: monochrome),
+               let officialImage = SessionBrand.officialAntigravityImage {
+                let side = size * SessionBrand.officialAntigravityCanvasScale
+                Color.clear
+                    .frame(width: size, height: size)
+                    .overlay {
+                        officialImage
+                            .resizable()
+                            .interpolation(.high)
+                            .antialiased(true)
+                            .frame(width: side, height: side)
                     }
-                    if largeMonochrome {
-                        let scale = min(canvasSize.width, canvasSize.height) / creature.viewBox
-                        layerCtx.stroke(transformed, with: .color(DesignTokens.Ink.s900),
-                            lineWidth: CreatureBrandFeatures.monochromeOutlineWidth * scale)
+            } else {
+                Canvas { context, canvasSize in
+                    if agentType == "hermes" {
+                        Self.drawHermesMermaid(context, canvasSize, headColor: color)
+                        return
+                    }
+                    guard let creature = CreatureGeometry.creature(for: agentType) else { return }
+                    let rect = CGRect(origin: .zero, size: canvasSize)
+                    let transform = CreatureGeometry.fitTransform(viewBox: creature.viewBox, in: rect)
+                    let canonical = CreatureBrandFeatures.canonical(agentType)
+                    let largeMonochrome = monochrome && min(canvasSize.width, canvasSize.height) >= CreatureBrandFeatures.monochromeMinimumSize
+                    let bodyColor = largeMonochrome && CreatureBrandFeatures.monochromeLightBodyAgents.contains(canonical) ? DesignTokens.Tide.s50 : color
+                    context.drawLayer { layerCtx in
+                        for layer in creature.layers {
+                            let transformed = layer.path.applying(transform)
+                            switch layer.role {
+                            case .fill:
+                                layerCtx.fill(transformed, with: .color(bodyColor))
+                            case .evenOddFill:
+                                layerCtx.fill(transformed, with: .color(bodyColor), style: FillStyle(eoFill: true))
+                            }
+                            if largeMonochrome {
+                                let scale = min(canvasSize.width, canvasSize.height) / creature.viewBox
+                                layerCtx.stroke(transformed, with: .color(DesignTokens.Ink.s900),
+                                    lineWidth: CreatureBrandFeatures.monochromeOutlineWidth * scale)
+                            }
+                        }
+                        CreatureBrandFeatures.draw(agentType, context: layerCtx, transform: transform,
+                            compactInkMonochrome: monochrome && !largeMonochrome, monochromeCreature: largeMonochrome)
                     }
                 }
-                CreatureBrandFeatures.draw(agentType, context: layerCtx, transform: transform,
-                    compactInkMonochrome: monochrome && !largeMonochrome, monochromeCreature: largeMonochrome)
             }
         }
         .frame(width: size, height: size)

@@ -111,17 +111,220 @@ above and PR review own that judgment. After delivery, update the
 [README release table](README.md#releases) and the per-channel receipt from
 observed portal/artifact state; do not present a candidate as public.
 
+### npm 2.3.2 release decision (2026-12-07)
+
+Move shared, hooks, bridge and setup together from 2.3.1 to 2.3.2. This patch
+completes local session navigation for the existing Mac island when Node owns
+the connection. Older daemons keep the Dashboard fallback. Verify a Swift
+owner, a Node owner with and without the Mac client, and same-port handoff.
+The pending macOS version remains 2.3.0 with a new build. No mobile, firmware
+or deck plugin update is required.
+
+### npm 2.3.1 release decision (2026-12-06)
+
+The four npm packages move together from 2.3.0 to 2.3.1. This patch improves
+the existing terminal aquarium and limits redraws on slow connections.
+Verify a local terminal and the SSH frame budget, including resize, help,
+full-screen mode and terminal restoration. The Swift preview retains its
+simplified background. No Apple, Android or firmware rebuild is needed for this patch.
+
+### Mobile and Mini Dock follow-up decision (2026-12-06)
+
+This follow-up extends the 2.3.0 aquarium milestone to iPhone and iPad (from 2.2.1, build 13301, with the embedded Watch app) and Android (from 2.1.1, code 32, to code 33). Use an iOS-only upload to keep the Mac review intact. Verify portrait and landscape on both Apple form factors and check the signed Android upgrade and Play path separately. Vobot moves from Gallery 0.3.0 to 2.3.0 for display state, attention and a complete TLS client bundle. Require a Mini Dock run before Gallery submission. These decisions supersede the mobile and Vobot holds below. ESP32 stays unchanged.
+
+### 2.3.0 release decision — session navigation and deck control (2026-12-06)
+
+A user can identify a waiting session at the MacBook notch or on the deck, select its workspace and keep track of successive OpenClaw voice replies. This shared feature milestone includes the final notch island (`a222df3b3`) and the Mac aquarium composition (`9169cc331`). The two deck listings stay free and retain their existing IDs. This decision supersedes the unsubmitted 2.1.2 deck candidates and the proposed separate host patches. Root compatibility remains 2.0.0.
+
+| Delivery channel | Last public release | Candidate and scope |
+| --- | --- | --- |
+| macOS App Store | 2.2.4 (13201) | **2.3.0**. The replacement for pending macOS build 13501 keeps 2.3.0 and uses a new CI build number. It adds an optional session island on a selected external display to the existing notch, workspace navigation, aquarium and native Swift Gateway changes. Use a macOS-only archive and a fresh CI build number. |
+| npm CLI and Node daemon | 2.1.6, all four packages | **2.3.0** for shared, hooks, bridge and setup together. Includes Gateway turn matching, observed Claude peer routing and updated terminal identity hooks. All four 2.3.0 registry lookups returned 404 at preparation. |
+| Elgato Marketplace | 2.1.1 (2.1.1.0 package) | **2.3.0.0**. Five profiles, voice routing disclosure, window focus, idle return and brighter OpenClaw detail. [Listing and media](marketplace/elgato/LISTING.md) |
+| Ulanzi Workshop | 2.1.1 | **2.3.0**. Shared LCD controls plus D200H GATEWAY. [Listing and media](marketplace/ulanzi/LISTING.md) |
+| iPhone, iPad and embedded Watch | 2.2.1 (13301) | Keep the public mobile train. The Apple project uses shared version mirrors on a delivery ref. Dispatch only the macOS workflow for this candidate. |
+| Android / Play and APK | 2.1.1 (Play 32) | Keep both routes on 2.1.1. The pending CI-wait display correction has a separate hardware check. |
+| ESP32 and TRMNL | 2.1.1 | Keep the existing firmware and flasher manifest. |
+| Vobot Mini Dock | 0.3.0 last Gallery approval | Keep the Gallery package. Display-state and alert changes have a separate acceptance scope. |
+
+Verify consecutive utterances on the installed Node host and on the signed standalone Mac host independently. Record which host receives each run and plays its final reply. The native Mac app uses its queued directive for observed Claude. The Node host can use the peer inbox. Exercise the notch on a physical MacBook, including display removal, switching the setting off, opening Control Tower and returning to an identified iTerm tab. Recheck Windows keypad controls and the four encoders in Elgato's DRM-processed package before public release. Make the supported hosts downloadable before promoting dependent deck features.
+
+[App Store Connect inventory](https://github.com/puritysb/AgentDeck/actions/runs/47536803691) · [npm baseline](https://github.com/puritysb/AgentDeck/releases/tag/npm-v2.1.6) · [firmware baseline](https://github.com/puritysb/AgentDeck/releases/tag/esp32-v2.1.1) · [Vobot approval](integrations/vobot/README.md#gallery-release)
+
+### iOS and ESP32 patch release decision (2026-12-04)
+
+| Target | Public baseline | Existing candidate | Release candidate | Reason |
+| --- | --- | --- | --- | --- |
+| iOS/iPadOS and embedded watchOS | 2.2.0 | 2.2.1 TestFlight, build 12601 | 2.2.1, next iOS-only CI-assigned build | Patch for the existing Dashboard and Watch remote monitoring. Includes the iPhone Duo layout and Watch presentation changes. |
+| ESP32 firmware | 2.1.0 | Development firmware from `a4e98501b` | 2.1.1 | Patch for readability and display navigation on existing boards. T-Embed and T-Display-S3-Pro layouts remain experimental. |
+
+The [December 4 App Store Connect inventory](https://github.com/puritysb/AgentDeck/actions/runs/47164451139) confirms iOS 2.2.0 is the public version and macOS 2.2.4 is ready for sale. Use an iOS-only release ref for 2.2.1 because the Apple archive workflow matches its marketing version to the ref. The macOS public version remains 2.2.4.
+
+A development-signed build from `a4e98501b` received a Production CloudKit observation on an iPhone 14 Pro Max and Apple Watch Series 10. The iOS simulator passed 17 fold-layout and Watch-model tests. Physical Duo folding, Watch complication links, Smart Stack, offline recovery and the WatchConnectivity forwarding path were outside that result. ESP32 state transitions passed on TRMNL 7.5-inch, TTGO, NM-EPD-420, T-Embed and T-Display-S3-Pro. TRMNL and TTGO updated via OTA. The T-Embed and T-Display-S3-Pro lab OTA attempts failed and both booted the same candidate over USB. Panel refresh counters advanced on the two e-ink boards. Those counters do not establish visual legibility. TC001 was not part of the December 4 firmware update.
+
+### Next macOS release scope
+
+Schedule the on-by-default notch island and session navigation for the next Mac App
+Store release after 2.2.4. The proposed milestone adds a workflow from
+waiting-session status to the existing workspace on Mac. The December 6 release decision assigns this workflow to macOS 2.3.0. Before delivery, check the signed Release archive and exercise
+notch placement, the hidden status item and its return when the setting is off
+or the notch display is gone, the Control Tower from the island, an exact iTerm2 tab jump, app activation, and
+the Dashboard fallback on a Mac with a notch.
+
+A locally signed App Sandbox probe using the production destination code
+switched between two temporary tabs in iTerm2 3.7.9 and activated the running
+app when given only process evidence. The universal macOS Release build passed
+the App Store archive checks with a local verification signature. The validation
+Mac had external displays only. Physical notch placement still needs a MacBook
+check.
+
+#### macOS 2.3.0 introduction and delivery
+
+The web introduction follows a waiting session from the island to Work.
+The [12-second iTerm2 sequence](apple/appstore-submission/APP_PREVIEW_STORYBOARD.md#notch-mode-for-the-next-macos-release)
+is a separate storyboard awaiting a MacBook capture. The
+[localized What's New draft](docs/appstore-metadata-draft.md#prepared-macos-230-update-text)
+covers the setting, supported tab navigation and the menu-bar option.
+
+The [2.3.0 media selection](apple/appstore-submission/README.md#macos-230-selected-set-notch-island-and-refreshed-aquarium-prepared-2026-12-06)
+includes ten screenshots and three previews for each of English, Korean and
+Japanese. The Store captures show standalone Codex usage. The 60-second web
+video also shows relayed Claude usage. Compare the simulated notch with a
+physical MacBook before uploading and replace any frames that differ.
+
+[Signing run 47589478234](https://github.com/puritysb/AgentDeck/actions/runs/47589478234)
+exported macOS 2.3.0 build 13401 from `ddfb51a14` with upload disabled.
+Commit `20171408f` adds the media captured from that candidate. For delivery,
+run the macOS-only archive and upload from the final media-inclusive revision.
+Use that same revision, its new build number and its successful upload run for
+the App Store Connect preparation and submission checks.
+
+### Next release scope and introduction storyboard (2026-11-29 draft)
+
+Compare each channel with its last delivered artifact. The
+[November 29 App Store Connect readback](https://github.com/puritysb/AgentDeck/actions/runs/46208106460)
+shows macOS 2.2.3 and iOS 2.2.0 ready for sale. The latest valid builds
+observed for their respective trains are macOS 13001 and iOS 2.2.1 TestFlight
+12601. The four public npm packages report 2.1.5 as `latest`, with 2.1.6 unused
+at the November 29 registry readback.
+
+| Channel | Candidate decision | Evidence before delivery |
+| --- | --- | --- |
+| macOS / Mac App Store | **2.2.4 patch**, after public 2.2.3 build 13001 from `45bac7eca`. Adds the optional permission-wait sound and improves OpenClaw health and Antigravity state reporting. | Export and check the exact Xcode 27 Release candidate. Exercise the sound setting on and off with normally launched Claude Code. Check the localized notes and inherited media against that Store build. |
+| npm / CLI and Node daemon | **2.1.6 patch**, after npm 2.1.5 from `45bac7eca`. Improves OpenClaw health and Antigravity state reporting and updates the native SQLite dependency. | Pack all four packages. Check clean installation and native Node compatibility, then run the three-mode daemon soak with the installed candidate and a real agent turn. |
+| iOS/iPadOS + embedded watchOS | Prepare separately after public iOS 2.2.0 and TestFlight 2.2.1. The scope is the iPhone Duo fold layout and #845 Watch changes. Choose the Store version after device verification and a fresh App Store Connect readback. | On iPhone Duo, verify book and tabletop layouts. Test paired iPhone-to-Watch updates, foreground sync, offline recovery, complication links and Smart Stack on a paired Watch. |
+| Android | Defer the CI wait display patch until a signed candidate shows the corrected state on hardware. | Verify the release APK/AAB, the aquarium's WAIT label and the passage out of waiting when CI finishes. |
+| ESP32 firmware | Defer the display changes while physical tests are pending. The T-Embed knob and T-Display-S3-Pro strip remain experimental. | Check TRMNL, TTGO, 4.2-inch e-ink and the TC001 glyph on the affected boards. Verify the release matrix and artifact manifest when cutting firmware. |
+| Stream Deck / Ulanzi / Vobot | Compare against the delivered package for each channel before proposing a version. | Verify a user-visible package delta, then exercise the DRM-processed Stream Deck dials, Ulanzi Studio LCD keys, or Vobot Mini Dock attention and recovery as applicable. |
+
+The npm and macOS baselines already contain the changes to the terminal
+Dashboard, CI wait verdicts, command activity text, macOS Work layout and
+Codex answers in Timeline where those changes apply. The Node pixel glyph
+fix is also in the npm 2.1.5 source. The Android wait display and the TC001
+firmware still have their own delivery gates.
+
+The dated npm and macOS changelog entries are candidate copy. Confirm the
+delivery date, exact build and runtime evidence before tagging or submitting.
+App uploads, tags, public package publication and the web video remain on hold.
+
+#### Introduction video storyboard
+
+Use the November 28 App Motion Kit scene fields (`source`, `start`, `sec`,
+`title`, `tag` and optional web `crop`) with fresh AgentDeck captures and
+AgentDeck branding. Record original-speed takes with a fictional workspace;
+label the example sessions. Capture an actual supported request and response
+and retain the on-screen result from the same session. If the Store candidate
+only supports reading the selected request, end that cut on the request and
+its context. Capture a supported response using its own verified app/host
+combination for the web and community cuts.
+
+The November 29 web draft uses a Mac Dashboard capture with a connected
+local Node daemon and a disposable OpenCode session named `Local Demo`. It
+labels the example sessions throughout.
+
+| Time in web cut | Shot | On-screen evidence |
+| --- | --- | --- |
+| 00–04 | Show three example sessions in the Mac Dashboard. | `Local Demo` changes to `APPROVE`. |
+| 04–13 | Open `Local Demo` from the Dashboard. | The session name and its `node --test` request appear in Work. |
+| 13–23 | Click `Allow once` in the Mac Work tab. | The approval buttons disappear and the session starts working. |
+| 23–30 | Follow `Local Demo` back to the Dashboard Timeline. | The same session reports `One test passed`. |
+| 30–43 | Keep the Mac Work tab footage. Show where pending requests appear and where to find the session after approval, then return to Dashboard. | Work shows `Local Demo` before and after approval. |
+| 43–52 | Show the Dashboard result again, then the live preview call to action. | The Timeline retains the result and the closing caption points to the live preview. |
+
+This release omits the Vobot hardware shot. The 52-second draft is a
+1920 × 1080 H.264 MP4 at 30 fps with no audio track. The muted review at
+430 px confirmed that the approval state is visible within three seconds
+and that the request, one-time approval and test result are readable.
+
+When the web cut is published, place it in the first introduction slot on
+the [product page](https://puritysb.github.io/AgentDeck/). Keep the existing
+2:24 product tour available for detail and place device and marketplace
+links in setup.
+
+| Cut | Timing and edit |
+| --- | --- |
+| Community, 35 s | 00–04 wait appears, 04–12 read the request, 12–22 respond, 22–31 show the result, 31–35 close on the original question of how to notice a waiting session. |
+| App Store, 28 s | 00–04 wait appears, 04–12 open the request, 12–22 show the supported action or request context, 22–28 show the corresponding result or stay on the readable request. Use the waiting session as the poster frame. |
+
+Use platform-specific app captures for the Store cut. Export Mac at
+1920 × 1080 landscape and each iPhone/iPad cut at the accepted size for its
+target display.
+
+For future edits, recheck the cut at mobile size with sound muted. The wait
+should be legible within three seconds and the action understandable within
+ten seconds. Keep captions clear of controls, remove private session details
+from capture, and verify the poster and captions for each release locale. See the
+[feature matrix](docs/appstore-feature-matrix.md) and
+[Apple preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/).
+App upload and public deployment remain on hold.
+
+### npm 2.1.5 and macOS 2.2.3 release decision (2026-11-25)
+
+| Target / routes | Last verified public version | Proposed version | Class and user-visible reason |
+| --- | --- | --- | --- |
+| CLI and Node daemon / npm | 2.1.4 for bridge, hooks, shared and setup | 2.1.5 | Patch: observe OpenCode 2.x again (#832); count OpenCode 2.x and Antigravity background work (#832); name Antigravity conversations by workspace and fix two-session deck labels (#834); color the Antigravity mark and keep an off-duty Dot pearl on pixel displays (#833); Android USB reverse ownership (#824); Vobot TLS display state (#820). |
+| macOS / Mac App Store | 2.2.2 / 12901 (`READY_FOR_SALE` at the 2026-11-25 ASC readback) | 2.2.3, next CI-assigned macOS build | Patch: the same observation fixes in the Mac daemon (#832, #833, #834), and the app upgrades an unedited OpenCode observer it installed (#836), so an update reaches OpenCode 2.x users. |
+
+Previous behavior: OpenCode 2.4 rejected the 1.x observer at load, so a 2.x
+session was never observed and the process scan showed the shared
+`opencode serve --service` as an idle session named after the home folder.
+New behavior and tests: plugin v8 exports `{id, server, setup}` and maps the
+2.x event stream (`opencode-install.test.ts`, live 2.4.1 capture in the
+2026-11-24 devlog). The Swift app's launch upgrade is covered by
+`OpenCodeObserverSetupTests`.
+
+Unchanged: iOS (no daemon), Android, ESP32, Stream Deck and Ulanzi. The deck
+label fix (#834) reaches Stream Deck and Ulanzi with their next round; the
+IPS10 color fix (#833) with the next ESP32 round.
+
+macOS 2.2.2 was recorded above as a withdrawn draft; ASC shows it public on
+build 12901 (source `2696f6915c`). Mac changes since that source are only
+#832–#834 and #836.
+
+Delivery receipt (read back 2026-11-25):
+
+- npm 2.1.5: tag `npm-v2.1.5` at `45bac7eca`; `npm-release.yml` run
+  45486137926 published `@agentdeck/shared`, `hooks`, `bridge` and `setup`
+  2.1.5 (registry readback, setup readme present) and the GitHub release.
+  Packed from the same commit, installed globally on the maintainer Mac and
+  soaked in all three daemon modes (CLI only, Swift only, both with takeover and
+  Swift reclaim) with real Codex and OpenCode turns before tagging.
+- macOS 2.2.3: `apple-release.yml` run 45487700964 (macOS only, no tag)
+  uploaded build 13001 from `45bac7eca`; ASC processed it `VALID`, prepared it
+  on version 2.2.3 and submitted it at 2026-11-24T22:25Z. State:
+  `WAITING_FOR_REVIEW`. The 2.2.2 media carries over. Not public until ASC
+  shows `READY_FOR_SALE`.
+
 ### macOS 2.2.2 draft decision (2026-11-21)
 
 | Target / route | Last verified public build | Draft | Proposed build | User-visible reason |
 | --- | --- | --- | --- | --- |
-| macOS / Mac App Store | 2.2.0 / 11901 | 2.2.2, Prepare for Submission | Next CI-assigned macOS build | Patch for the existing 2.2 device support. Compatible devices with an opted-in TLS connection can receive display power and dimming state when authorized. The Store listing regains the aquarium preview and ordered screenshots. |
+| macOS / Mac App Store | 2.2.0 / 11901 | 2.2.2, replacement under the same version | Next CI-assigned macOS build | Keep session creatures visible while 3D starts or resumes. Patch for existing 2.2 device support. Compatible devices with an opted-in TLS connection can receive display power and dimming state when authorized. The Store listing regains the aquarium preview and ordered screenshots. |
 
 The [public macOS build](https://github.com/puritysb/AgentDeck/actions/runs/43679291879)
 came from `f9dd73e21424`. Use a macOS-only Xcode 27 workflow dispatch for
 2.2.2. The [verified draft media](https://github.com/puritysb/AgentDeck/issues/806#issuecomment-7063659448)
-contains seven screenshots and one preview per locale. Keep manual release
-selected and hold submission. The separate iOS 2.2.1 TestFlight delivery remains
+contains seven screenshots and one preview per locale. Release automatically after App Review approval. The separate iOS 2.2.1 TestFlight delivery remains
 on its own build.
 
 **App Store Connect readback (2026-11-21 23:56 KST).** The [macOS-only upload run](https://github.com/puritysb/AgentDeck/actions/runs/44911991871)
@@ -130,8 +333,15 @@ Apple processed build **12801** as `VALID`, and the build is attached to macOS
 2.2.2. English (US), Korean and Japanese What's New text matches the
 [prepared copy](docs/appstore-metadata-draft.md#prepared-macos-222-update-text).
 Each locale retains the verified seven screenshots and one processed preview.
-The draft stays in `PREPARE_FOR_SUBMISSION` with manual release selected.
-App Store Connect lists no active macOS review submission.
+That readback showed `PREPARE_FOR_SUBMISSION` with manual release selected.
+
+**App Store Connect readback (2026-11-22 13:45 KST).** Build 12801 was submitted
+at 11:14 KST and withdrawn after the local macOS Dashboard showed an empty 3D
+aquarium after the window returned. The submitted source switches to 3D as
+soon as its assets load, before the renderer confirms its first update. The
+review submission is `COMPLETE`, the version is `DEVELOPER_REJECTED` and
+there is no active macOS review. Build 12801 remains attached while the
+replacement is verified. The version is set to `AFTER_APPROVAL`.
 
 The [pre-release verification receipt](verification/receipts/2026-11-21-8e67e3e.json)
 records the passing automated run, including the macOS Release build,

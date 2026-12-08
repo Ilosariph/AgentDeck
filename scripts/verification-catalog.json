@@ -454,7 +454,7 @@
       "required": true,
       "command": "node scripts/security-pipeline-health.mjs",
       "proves": [
-        "Latest default-branch scans and cron executions have separate evidence; disabled, stale, failed and stuck pipelines fail after explicit startup deadlines."
+        "Latest default-branch scans and cron executions have separate evidence. Recovery for pull request 858 requires a recent scheduled scan that failed solely on advisories and a successful audit that confirms those advisories are absent from the exact candidate."
       ],
       "does_not_prove": [
         "Future GitHub scheduler delivery; a first schedule within startup grace remains unverified, not healthy."
@@ -724,6 +724,8 @@
       "blocking": true,
       "command": "vitest run <the files below> --maxWorkers=1",
       "files": [
+        "hooks/src/__tests__/opencode-install.test.ts",
+        "plugin/src/__tests__/reveal-session.test.ts",
         "bridge/src/__tests__/daemon-recovery.test.ts",
         "shared/src/__tests__/daemon-parity.test.ts",
         "shared/src/__tests__/ci-wait-sync.test.ts",
@@ -1402,6 +1404,7 @@
         "bridge/src/__tests__/ws-server-auth.test.ts",
         "bridge/src/__tests__/transport-auth-policy.test.ts",
         "bridge/src/__tests__/local-trust-*.test.ts",
+        "bridge/src/__tests__/local-session-origin.test.ts",
         "bridge/src/__tests__/setup-status.test.ts",
         "shared/src/__tests__/local-trust*.test.ts",
         "shared/src/__tests__/pairing-code*.test.ts",
@@ -1487,6 +1490,7 @@
         "bridge/src/__tests__/codex-exec-children.test.ts",
         "bridge/src/__tests__/codex-auth.test.ts",
         "bridge/src/__tests__/codex-hook-silence.test.ts",
+        "bridge/src/__tests__/codex-desktop-status.test.ts",
         "bridge/src/__tests__/codex-otel.test.ts",
         "bridge/src/__tests__/codex-rollout-response.test.ts",
         "bridge/src/__tests__/codex-turn-manager.test.ts",
@@ -1639,6 +1643,7 @@
         "shared/src/__tests__/idotmatrix-identity.test.ts",
         "shared/src/__tests__/mdns-identity.test.ts",
         "shared/src/__tests__/d200h-*.test.ts",
+        "shared/src/__tests__/deck-idle-return.test.ts",
         "scripts/__tests__/hermes-mermaid-2d.test.ts",
         "shared/src/__tests__/creature-layout.test.ts",
         "shared/src/__tests__/terrarium-rules.test.ts",

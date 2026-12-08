@@ -771,6 +771,27 @@ struct JudgeBackendStatus: Sendable {
     let reason: String?
 }
 
+struct LocalSessionOrigin: Sendable {
+    let identity: ProcessEnumerator.LocalProcessIdentity
+    let iTermSessionID: String?
+}
+
+struct LocalWorkspaceHook: Sendable {
+    let pid: Int
+    let iTermSessionID: String?
+
+    init?(request: HTTPServer.HTTPRequest, daemonPort: Int) {
+        guard let pid = Int(request.headers["x-agentdeck-pid"] ?? ""), pid > 1,
+              AuthManager.shared.isLocalConnection(request.remoteIP),
+              request.headers["origin"] == nil,
+              LocalTrust.verdict(for: request, port: daemonPort) == .trusted else { return nil }
+        self.pid = pid
+        iTermSessionID = request.headers["x-agentdeck-iterm-session"].flatMap {
+            (1...128).contains($0.utf8.count) ? $0 : nil
+        }
+    }
+}
+
 /// The daemon runs on its own executor, NOT the main actor.
 ///
 /// It used to be `@MainActor` — inherited from the file's first commit, when
@@ -1264,6 +1285,9 @@ final class DaemonServer {
     private var antigravitySnapshot = AntigravityScan(reason: "not_configured")
     private var antigravityNativeIDs: Set<String> = []
     private var antigravitySessionPollTask: Task<Void, Never>?
+    /// Antigravity background task ids last seen running, per conversation,
+    /// with the CI-wait token each opened (Node: `AntigravityBackgroundFeed`).
+    private var antigravityBackgroundKnown: [String: [String: Int?]] = [:]
     private var cachedSessionStorage: [DaemonSessionEntry] = []
     private var cachedSessions: [DaemonSessionEntry] {
         get {
@@ -2073,7 +2097,7 @@ final class DaemonServer {
 
     private func checkStartupActive() throws {
         try Task.checkCancellation()
-        guard !startupStopped else { throw CancellationError() }
+        guard !startupStopped else { throw DaemonError.startupStopped }
     }
 
     func startServices(onDashboardReady: (@Sendable () async -> Void)? = nil) async throws {
@@ -4327,6 +4351,7 @@ final class DaemonServer {
             // `X-AgentDeck-Pid: $PPID` — the posting shell's parent, i.e. the
             // agent process. The only session→process link this daemon has.
             let hookPid = Int(request.headers["x-agentdeck-pid"] ?? "")
+            let workspace = LocalWorkspaceHook(request: request, daemonPort: Int(daemonPort))
             guard let self else { return .json(["received": true]) }
             // Codex device approval (opt-in): the hold handler's twin of the
             // notification, answered by the hold alone and never ingested —
@@ -4342,7 +4367,9 @@ final class DaemonServer {
             if rawName == "PreToolUse" || rawName == "Stop",
                let payload = (try? JSONSerialization.jsonObject(with: bodyData)) as? [String: Any],
                CodexHookHarness.isCodexPayload(payload) {
-                Task { [weak self] in await self?.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid) }
+                Task { [weak self] in
+                    await self?.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid, workspace: workspace)
+                }
                 return .text("")
             }
             if rawName == "PreToolUse" {
@@ -4357,17 +4384,19 @@ final class DaemonServer {
                 // (removed 2026-05 for false attention) must never come back.
                 // handleHookPost runs inline (not fire-and-forget) so the gate's
                 // awaiting overlay writes AFTER the tool_start state update.
-                await self.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid)
+                await self.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid, workspace: workspace)
                 return await self.steerPreToolUse(body: bodyData)
             }
             if rawName == "Stop" {
                 // Turn-end directive queue: empty body ends the turn normally;
                 // a queued deck command returns {decision:"block", reason} so
                 // Claude continues with it. Ordered inline like PreToolUse.
-                await self.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid)
+                await self.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid, workspace: workspace)
                 return await self.steerStop(body: bodyData)
             }
-            Task { [weak self] in await self?.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid) }
+            Task { [weak self] in
+                await self?.handleHookPost(rawName: rawName, body: bodyData, pid: hookPid, workspace: workspace)
+            }
             return .json(["received": true])
         }
         startCoordinationTick()
@@ -6510,7 +6539,7 @@ final class DaemonServer {
     }
 
 
-    private func handleHookEvent(_ incoming: [String: Any]) async {
+    private func handleHookEvent(_ incoming: [String: Any], workspace: LocalWorkspaceHook? = nil) async {
         guard let postedEvent = incoming["event"] as? String else { return }
         DaemonLogger.shared.debug("Hook", "Received: \(postedEvent)")
 
@@ -7168,6 +7197,22 @@ final class DaemonServer {
            let pid = json["agentdeck_pid"] as? Int, pid > 1 {
             observedHookProcessIDs[sessionId] = pid
         }
+        if let sessionId, pushedSessionsById[sessionId] != nil {
+            if event == "session_start" || event == "codex_session_start" {
+                localSessionOrigins.removeValue(forKey: sessionId)
+            }
+            if let workspace {
+                let previous = localSessionOrigins[sessionId]
+                let identity = ProcessEnumerator.localProcess(pid: workspace.pid)?.identity
+                let samePID = identity != nil && previous?.identity == identity
+                let iTermSessionID = workspace.iTermSessionID ?? (samePID ? previous?.iTermSessionID : nil)
+                if !samePID || previous?.iTermSessionID != iTermSessionID {
+                    localSessionOrigins[sessionId] = ProcessEnumerator.localProcess(pid: workspace.pid).map {
+                        LocalSessionOrigin(identity: $0.identity, iTermSessionID: iTermSessionID)
+                    }
+                }
+            }
+        }
         if let sessionId, !isOpenCodeEvent {
             noteObservedAgentSettings(event: event, json: json, sessionId: sessionId, isCodex: isCodexEvent)
         }
@@ -7663,6 +7708,7 @@ final class DaemonServer {
     private func evictStaleHookSessions() async {
         let now = Date()
         defer { pruneCodexObservationOwnership(now: now) }
+        localSessionOrigins = localSessionOrigins.filter { pushedSessionsById[$0.key] != nil }
         let codexTerminalCutoff = now.addingTimeInterval(-Self.codexPostTerminalTTL)
 
         // Expire terminal tombstones so a thread id reused hours later isn't
@@ -7743,6 +7789,7 @@ final class DaemonServer {
             cachedSessions.removeAll { $0.id == sid }
             lastHookAtByPushedSession.removeValue(forKey: sid)
             openCodeWaits.removeValue(forKey: sid)
+            localSessionOrigins.removeValue(forKey: sid)
             observedHookProcessIDs.removeValue(forKey: sid)
             // Preserve the terminal timestamp as a tombstone: it is the only
             // signal that distinguishes a finished companion thread's late
@@ -7797,6 +7844,18 @@ final class DaemonServer {
     private var openCodeOwnership = OpenCodeObservationOwnership()
     private var openCodeWaits: [String: OpenCodeWaitState] = [:]
     private var claudeAttentionLifecycle = ClaudeAttentionLifecycle()
+    private var localSessionOrigins: [String: LocalSessionOrigin] = [:]
+
+    func localOriginForSession(_ id: String) -> IslandOrigin? {
+        guard let row = pushedSessionsById[id], let origin = localSessionOrigins[id],
+              ProcessEnumerator.localProcess(pid: Int(origin.identity.pid))?.identity == origin.identity else { return nil }
+        if row.agentType == Self.codexAppAgentType, id.hasPrefix("codex:") {
+            let thread = String(id.dropFirst("codex:".count))
+            if UUID(uuidString: thread) != nil { return .codex(thread) }
+        }
+        return .host(origin, nil)
+    }
+
     private var observedHookProcessIDs: [String: Int] = [:]
     private var openCodeQuestionPollAt: [String: Date] = [:]
 
@@ -9583,6 +9642,31 @@ final class DaemonServer {
             broadcastVoiceState("idle", text: text)
             return
         }
+        if sessionId == "openclaw-gateway" {
+            guard let gatewayAdapter else {
+                broadcastVoiceState("error", error: "gateway_unavailable", sessionId: sessionId)
+                return
+            }
+            broadcastVoiceState("idle", text: text, sessionId: sessionId)
+            Task {
+                await gatewayAdapter.enqueueDeckVoice(text) { [weak self] result in
+                    Task { @DaemonActor in
+                        guard let self, self.gatewayAdapter === gatewayAdapter else { return }
+                        switch result {
+                        case .success(let answer):
+                            let spoken = Self.spokenDigest(answer)
+                            guard !spoken.isEmpty else { return }
+                            await MainActor.run { self.pttVoice?.speakReply(spoken) }
+                        case .failure(let error):
+                            if !self.pttBusy {
+                                self.broadcastVoiceState("error", error: String(describing: error), sessionId: sessionId)
+                            }
+                        }
+                    }
+                }
+            }
+            return
+        }
         // Say where the prompt went, in the Node daemon's shape — a dictation
         // that reached no session used to log exactly like one that did (#541).
         DaemonLogger.shared.info(promptDelivery(for: sessionId)
@@ -9902,11 +9986,11 @@ final class DaemonServer {
     /// Generic hook entry: deserialize the body and dispatch. All events
     /// (including PreToolUse) route here; the daemon no longer holds PreToolUse
     /// for a device gate.
-    private func handleHookPost(rawName: String, body: Data, pid: Int? = nil) async {
+    private func handleHookPost(rawName: String, body: Data, pid: Int?, workspace: LocalWorkspaceHook?) async {
         var json = (try? JSONSerialization.jsonObject(with: body) as? [String: Any]) ?? [:]
         json["event"] = Self.mapHookEventName(rawName)
         if let pid, pid > 1, json["agentdeck_pid"] == nil { json["agentdeck_pid"] = pid }
-        await handleHookEvent(json)
+        await handleHookEvent(json, workspace: workspace)
     }
 
     nonisolated static func mapHookEventName(_ rawName: String) -> String {
@@ -10511,6 +10595,7 @@ final class DaemonServer {
                 if snapshot != self.antigravitySnapshot {
                     self.antigravitySnapshot = snapshot
                     self.rebuildAntigravityRows()
+                    await self.syncAntigravityBackground()
                     self.broadcastSessionsList()
                 }
                 try? await Task.sleep(for: .milliseconds(AntigravityPolicy.activityPollMs))
@@ -10679,15 +10764,13 @@ final class DaemonServer {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(30))
                 guard let self else { break }
-                let adapterHealth = await self.gatewayAdapter?.fetchHealthHasError()
-                let hasError: Bool
-                if let adapterHealth {
-                    hasError = adapterHealth
-                } else {
-                    hasError = await self.gatewayProbe.hasErrorSnapshot()
-                }
-                if hasError != self.cachedGatewayHasError {
-                    self.cachedGatewayHasError = hasError
+                if let adapterHealth = await self.gatewayAdapter?.fetchHealthHasError() {
+                    if adapterHealth != self.cachedGatewayHasError {
+                        self.cachedGatewayHasError = adapterHealth
+                        self.broadcastStateUpdate()
+                    }
+                } else if !self.cachedGatewayAvailable && self.cachedGatewayHasError {
+                    self.cachedGatewayHasError = false
                     self.broadcastStateUpdate()
                 }
             }
@@ -10783,6 +10866,53 @@ final class DaemonServer {
         antigravityNativeIDs = Set(rows.map(\.id))
         sessionOrderStore.noteSeen(ids: rows.map(\.id))
         cachedSessions = DashboardDataRules.sortSessions(base + rows.map { sessionOrderStore.apply(to: $0) })
+    }
+
+    /// Antigravity pushes no hooks: its background commands come from the
+    /// transcript, into the same background-work and CI-wait trackers the hook
+    /// agents feed. Mirrors Node's `AntigravityBackgroundFeed`.
+    private func syncAntigravityBackground() async {
+        let nowMs = Int64(Date().timeIntervalSince1970 * 1000)
+        let authorized = AntigravitySessionSettings.accessGate.accepts(antigravitySnapshot.grantRevision)
+        var tasksBySession: [String: [AntigravityBackgroundTask]] = [:]
+        if authorized {
+            for observed in antigravitySnapshot.known where observed.isAdmissible(nowMs: nowMs) {
+                if let tasks = observed.backgroundTasks, !tasks.isEmpty { tasksBySession[observed.conversationId] = tasks }
+            }
+        }
+        let now = Self.wireEpochMs(Double(nowMs))
+        for sid in Set(antigravityBackgroundKnown.keys).union(tasksBySession.keys) {
+            let tasks = tasksBySession[sid] ?? []
+            let before = antigravityBackgroundKnown[sid]
+            if before == nil && tasks.isEmpty { continue }
+            var after: [String: Int?] = [:]
+            backgroundWork.snapshot(sid, items: tasks.map(\.id), now: Double(nowMs), noun: "task", staleMs: .some(nil), kind: "process")
+            for task in tasks {
+                if let known = before?[task.id] { after[task.id] = known; continue }
+                let tokens = Set(ciWaits.waitsFor(sid, now: now).map(\.token))
+                if let command = task.command {
+                    _ = ciWaits.note(sid, event: "tool_start", json: ["tool_name": "bash", "tool_use_id": task.id,
+                        "tool_input": ["command": command, "run_in_background": true]], now: now)
+                }
+                after[task.id] = .some(ciWaits.waitsFor(sid, now: now).first { !tokens.contains($0.token) }?.token)
+            }
+            for (id, token) in before ?? [:] where after[id] == nil {
+                guard let token = token, ciWaits.waitsFor(sid, now: now).contains(where: { $0.token == token }) else { continue }
+                if ciWaits.tokenFor(sid) == token, let head = ciWaits.snapshot(sid, now: now),
+                   ["passed", "failed"].contains(githubCI.projection(head, sid: sid, token: token, now: Double(nowMs) / 1000)["phase"] as? String ?? "") {
+                    continue
+                }
+                _ = ciWaits.note(sid, event: "tool_failure", json: ["tool_use_id": id], now: now)
+                var entry = DaemonTimelineEntry(ts: Double(now), type: "scheduled", raw: "CI watcher ended · result unconfirmed",
+                    detail: nil, approvalId: nil, status: nil, agentType: "antigravity", repeatCount: nil, automated: nil)
+                entry.sessionId = sid
+                entry.summaryKind = "none"
+                if await timelineStore.add(entry, bypassSuppression: true) {
+                    broadcastRaw(["type": "timeline_event", "entry": claudeCodeEntryDict(entry)])
+                }
+            }
+            if after.isEmpty { antigravityBackgroundKnown.removeValue(forKey: sid) } else { antigravityBackgroundKnown[sid] = after }
+        }
     }
 
     nonisolated static func antigravityRows(_ snapshot: AntigravityScan, excluding: Set<String>, nowMs: Int64) -> [DaemonSessionEntry] {
@@ -12975,6 +13105,9 @@ final class DaemonServer {
     private func sessionToDict(_ s: DaemonSessionEntry) -> [String: Any] {
         var d: [String: Any] = ["id": s.id, "port": s.port, "alive": true, "projectName": s.projectName]
         if let a = s.agentType { d["agentType"] = a }
+        if s.controlMode == "observed", s.agentType == "claude-code" {
+            d["voiceInputRoute"] = "turn-end"
+        }
         if antigravityNativeIDs.contains(s.id), pushedSessionsById[s.id] == nil,
            AntigravitySessionSettings.accessGate.accepts(antigravitySnapshot.grantRevision),
            let observed = antigravitySnapshot.known.first(where: { "observed:antigravity:" + $0.conversationId == s.id }) {
@@ -14955,6 +15088,7 @@ struct ChatTurnAnchorTracker: Equatable, Sendable {
 enum DaemonError: Error {
     case alreadyRunning(port: Int)
     case noPortAvailable
+    case startupStopped
 }
 
 struct SendableDict: @unchecked Sendable {

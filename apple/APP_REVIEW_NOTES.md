@@ -373,6 +373,11 @@ Claude Code hooks run `python3` / `curl` at the user's shell prompt, in their ow
 
 ### Bundled helpers
 
+The island appears by default on a MacBook with a notch and optionally on any display.
+On click, AppKit can reveal a known iTerm2 pane, Codex thread or Claude chat in
+a running app, or activate the local agent's host. The active local connection
+supplies identifiers only. Unknown destinations open in AgentDeck's Dashboard.
+
 The App Store archive contains no `Contents/Helpers/`, no `Contents/Resources/node`, no `Contents/Resources/agentdeck-runtime`, and no `Contents/Resources/bridge/cli.js`. The sole binary is `Contents/MacOS/AgentDeck`; non-executable resources include the attributed CC BY-SA Japanese study pack. Every feature claimed on the product page is implemented by that Swift app and its sandbox-approved frameworks.
 
 ### OpenClaw Gateway integration
@@ -659,7 +664,10 @@ long-form sections above are for the Resolution Center reply, where length is no
 ```text
 NO ACCOUNT REQUIRED. A paired Mac is optional for reviewing the offline Device Previews.
 
-NEW IN 2.2.0
+NEW IN 2.3.0
+The aquarium adjusts the 3D camera and OpenClaw size and separates residents near the sand in 2D. Check the Dashboard in portrait and landscape on iPhone or iPad. Remote monitoring and the included Watch app remain read-only.
+
+REMOTE MONITORING
 Remote tab: a read-only summary the user's own Mac shares to the user's private CloudKit database (same Apple Account; no AgentDeck server). It needs no Local Network access. Optional alerts are content-free and only requested from the Remote tab. Included Apple Watch app: read-only glance, sessions, allowance and complications from the same summary; no listener, no push registration, cannot answer. Without a sharing Mac both show how to turn sharing on. Entitlements: iCloud (CloudKit, one container) and push for those alerts.
 
 VERIFY ON A CLEAN IPAD OR IPHONE
@@ -687,8 +695,8 @@ Contact: admin@foundby.kr
 ```text
 NO ACCOUNT REQUIRED. Review on a clean Mac with only AgentDeck installed.
 
-NEW IN 2.2.2 — MACOS ONLY
-Opt-in TLS devices can read display power and dimming with the display-state permission. The Store media uses synthetic sessions.
+NEW IN 2.3.0 — MACOS ONLY
+On a MacBook with a notch, the island is enabled by default. Hover for usage, click for sessions, or right-click for Control Tower. On any Mac, open Settings, set Session island to Always Show and select a display. Off restores the menu bar icon. Check Aquarium in the Dashboard. With a configured OpenClaw Gateway, dictate again after transcription to hear both replies when speech is enabled.
 
 REMOTE MONITORING (INTRODUCED IN 2.2.0)
 Settings > Remote monitoring: optional sharing of encrypted work counts and attention updates to the user's private CloudKit database for the iPhone, iPad and Watch apps (same Apple Account; no AgentDeck server). Session/allowance details are a separate switch. No prompts, project names, paths or credentials are uploaded. Stop sharing and Delete remote data are durable offline. Off by default.
@@ -705,7 +713,7 @@ SHORTCUTS / NOTIFICATIONS
 In Shortcuts, add List Waiting Sessions and pass a result to Open Session. A fresh empty roster returns no items; unavailable data produces an error. A result or attention notification opens that session in Dashboard without answering its prompt or changing hardware focus. No new entitlement is added; notification permission is requested only by user action.
 
 OPTIONAL AGENT INTEGRATIONS
-With explicit configuration-file consent, Claude's PermissionRequest hook shows real approval requests. Optional status-line observations supply diagnostics only, not current-account quota or subscription display; no direct OAuth access is added. Session monitoring is unchanged. Codex device approvals are separately opt-in and require Codex's hook trust review. With a device connected, a hook waits up to 25 seconds for the user's Allow/Deny choice; no answer returns to Codex's usual prompt. The app never decides automatically or launches the agent.
+With file access granted by the user, Claude's PermissionRequest hook shows approval requests. Status-line data serves diagnostics only. Codex device approvals require opt-in and hook trust review. The hook waits up to 25 seconds for a device response before returning to the usual prompt. Users start agents and decide approvals.
 
 WEATHERKIT (Guideline 5.2.5)
 Settings > Dashboard > Weather context > Use Current Location. After permission, Apple Weather attribution appears with WeatherKit data and links to Apple's legal page. Apple weather stays in-app/in-memory; portable displays use attributed MET Norway data.

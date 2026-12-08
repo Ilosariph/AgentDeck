@@ -1,0 +1,443 @@
+{
+  "outputs": [
+    {
+      "film": "store-aquarium",
+      "locale": "en",
+      "file": "apple/appstore-submission/macos-230/previews/en/02-aquarium.mp4",
+      "duration": 29.9,
+      "sha256": "d5b82934607000e6c6a095c6251e645846cde3e2053e251db51b8e19d0b7c58a",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.2,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium, full Dashboard"
+        },
+        {
+          "start": 5.5,
+          "duration": 5.0,
+          "source": "raw:notch-store.mov",
+          "sourceStart": 53.5,
+          "sourceSha256": "24bffd0793a18f7deefd6b9a3b9ef21b98e00a2f84db76df5ad6503c9fd0f6ee",
+          "proof": "Creatures per agent kind"
+        },
+        {
+          "start": 10.5,
+          "duration": 3.5,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.2,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Question badge on the waiting session"
+        },
+        {
+          "start": 14.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Dashboard session list"
+        },
+        {
+          "start": 16.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 2.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Usage & Services with connected devices"
+        },
+        {
+          "start": 18.0,
+          "duration": 4.5,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/en/macOS/01-work-wide.png",
+          "sourceStart": 0,
+          "sourceSha256": "517fa813fa951452e7f74ede36b6b72d889e522213356443482850ba4ed4ee11",
+          "proof": "Released 2.1.1 Work capture (wide)"
+        },
+        {
+          "start": 22.5,
+          "duration": 4.0,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/en/macOS/02-work-compact.png",
+          "sourceStart": 0,
+          "sourceSha256": "aedb89818ca65b802d211a4bd2823f745aef01c1743f3c0928e62bdb5aa29a3f",
+          "proof": "Released 2.1.1 Work capture (compact)"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    },
+    {
+      "film": "store-aquarium",
+      "locale": "ja",
+      "file": "apple/appstore-submission/macos-230/previews/ja/02-aquarium.mp4",
+      "duration": 29.9,
+      "sha256": "de6c325508e38092021176872cadb9cd848df402e6c9c43a1ac974b3da2b1f04",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.2,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium, full Dashboard"
+        },
+        {
+          "start": 5.5,
+          "duration": 5.0,
+          "source": "raw:notch-store.mov",
+          "sourceStart": 53.5,
+          "sourceSha256": "24bffd0793a18f7deefd6b9a3b9ef21b98e00a2f84db76df5ad6503c9fd0f6ee",
+          "proof": "Creatures per agent kind"
+        },
+        {
+          "start": 10.5,
+          "duration": 3.5,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.2,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Question badge on the waiting session"
+        },
+        {
+          "start": 14.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Dashboard session list"
+        },
+        {
+          "start": 16.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 2.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Usage & Services with connected devices"
+        },
+        {
+          "start": 18.0,
+          "duration": 4.5,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/ja/macOS/01-work-wide.png",
+          "sourceStart": 0,
+          "sourceSha256": "5b098641c57e6a27d4bda4ab6f581d85a0e6d17352fe9c8033b9a89b20f0bdcd",
+          "proof": "Released 2.1.1 Work capture (wide)"
+        },
+        {
+          "start": 22.5,
+          "duration": 4.0,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/ja/macOS/02-work-compact.png",
+          "sourceStart": 0,
+          "sourceSha256": "16ef7def600c3567d886f73f3f9f9b83e6229dcb61b38d1b1df2de26fd5528df",
+          "proof": "Released 2.1.1 Work capture (compact)"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    },
+    {
+      "film": "store-aquarium",
+      "locale": "ko",
+      "file": "apple/appstore-submission/macos-230/previews/ko/02-aquarium.mp4",
+      "duration": 29.9,
+      "sha256": "532ece3c4ab219b7f7deffa3e446f4841dd3dd70865358c88d780d1ddb1bd2a9",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.2,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium, full Dashboard"
+        },
+        {
+          "start": 5.5,
+          "duration": 5.0,
+          "source": "raw:notch-store.mov",
+          "sourceStart": 53.5,
+          "sourceSha256": "24bffd0793a18f7deefd6b9a3b9ef21b98e00a2f84db76df5ad6503c9fd0f6ee",
+          "proof": "Creatures per agent kind"
+        },
+        {
+          "start": 10.5,
+          "duration": 3.5,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.2,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Question badge on the waiting session"
+        },
+        {
+          "start": 14.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 0.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Dashboard session list"
+        },
+        {
+          "start": 16.0,
+          "duration": 2.0,
+          "source": "raw:work-jump.mov",
+          "sourceStart": 2.0,
+          "sourceSha256": "a8853c4d2680cd30fe50832cea9670faf7853e40d464c8674f93d19b00d830ae",
+          "proof": "Usage & Services with connected devices"
+        },
+        {
+          "start": 18.0,
+          "duration": 4.5,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/ko/macOS/01-work-wide.png",
+          "sourceStart": 0,
+          "sourceSha256": "62fb0fc147c4eaf0038e0d9b5e86546c3f2441cb2d9fae72ec6ba69dc4c3702e",
+          "proof": "Released 2.1.1 Work capture (wide)"
+        },
+        {
+          "start": 22.5,
+          "duration": 4.0,
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/ko/macOS/02-work-compact.png",
+          "sourceStart": 0,
+          "sourceSha256": "e1bf20a946078f72306ce58cc031081a6a0032ae7d98d4c9978caab04b575eb1",
+          "proof": "Released 2.1.1 Work capture (compact)"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    },
+    {
+      "film": "store-notch",
+      "locale": "en",
+      "file": "apple/appstore-submission/macos-230/previews/en/01-notch.mp4",
+      "duration": 29.9,
+      "sha256": "d947e05105ff7c9e5c239d9597cb86602c81af684b73c40ea4efb031b6ac81f7",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 4.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.7,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Always Show on a Mac Studio, session dots and a single horizontal Codex usage bar"
+        },
+        {
+          "start": 4.5,
+          "duration": 4.0,
+          "source": "raw:island.mov",
+          "sourceStart": 7.95,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Expanded island: Codex usage card and session rows"
+        },
+        {
+          "start": 8.5,
+          "duration": 3.0,
+          "source": "raw:island.mov",
+          "sourceStart": 15.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "The waiting session's creature carries the question badge"
+        },
+        {
+          "start": 11.5,
+          "duration": 1.5,
+          "source": "raw:island.mov",
+          "sourceStart": 18.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Needs-you notice opens by itself"
+        },
+        {
+          "start": 13.0,
+          "duration": 1.0,
+          "source": "raw:island.mov",
+          "sourceStart": 20.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Panel lists the waiting session first; the row is chosen"
+        },
+        {
+          "start": 14.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 21.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Work opens on the waiting session's request, which then resumes"
+        },
+        {
+          "start": 19.5,
+          "duration": 7.0,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium composition"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    },
+    {
+      "film": "store-notch",
+      "locale": "ja",
+      "file": "apple/appstore-submission/macos-230/previews/ja/01-notch.mp4",
+      "duration": 29.9,
+      "sha256": "571f0b06b1d29998eced5a8ebfdb39b49c074e90aa1c1021c6890b16a8788b49",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 4.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.7,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Always Show on a Mac Studio, session dots and a single horizontal Codex usage bar"
+        },
+        {
+          "start": 4.5,
+          "duration": 4.0,
+          "source": "raw:island.mov",
+          "sourceStart": 7.95,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Expanded island: Codex usage card and session rows"
+        },
+        {
+          "start": 8.5,
+          "duration": 3.0,
+          "source": "raw:island.mov",
+          "sourceStart": 15.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "The waiting session's creature carries the question badge"
+        },
+        {
+          "start": 11.5,
+          "duration": 1.5,
+          "source": "raw:island.mov",
+          "sourceStart": 18.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Needs-you notice opens by itself"
+        },
+        {
+          "start": 13.0,
+          "duration": 1.0,
+          "source": "raw:island.mov",
+          "sourceStart": 20.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Panel lists the waiting session first; the row is chosen"
+        },
+        {
+          "start": 14.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 21.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Work opens on the waiting session's request, which then resumes"
+        },
+        {
+          "start": 19.5,
+          "duration": 7.0,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium composition"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    },
+    {
+      "film": "store-notch",
+      "locale": "ko",
+      "file": "apple/appstore-submission/macos-230/previews/ko/01-notch.mp4",
+      "duration": 29.9,
+      "sha256": "ba273cc88829f35a152a8e0a2345180678b2ca35c2d0872679b5edc4c8839e71",
+      "cuts": [
+        {
+          "start": 0.0,
+          "duration": 4.5,
+          "source": "raw:island.mov",
+          "sourceStart": 1.7,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Always Show on a Mac Studio, session dots and a single horizontal Codex usage bar"
+        },
+        {
+          "start": 4.5,
+          "duration": 4.0,
+          "source": "raw:island.mov",
+          "sourceStart": 7.95,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Expanded island: Codex usage card and session rows"
+        },
+        {
+          "start": 8.5,
+          "duration": 3.0,
+          "source": "raw:island.mov",
+          "sourceStart": 15.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "The waiting session's creature carries the question badge"
+        },
+        {
+          "start": 11.5,
+          "duration": 1.5,
+          "source": "raw:island.mov",
+          "sourceStart": 18.9,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Needs-you notice opens by itself"
+        },
+        {
+          "start": 13.0,
+          "duration": 1.0,
+          "source": "raw:island.mov",
+          "sourceStart": 20.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Panel lists the waiting session first; the row is chosen"
+        },
+        {
+          "start": 14.0,
+          "duration": 5.5,
+          "source": "raw:island.mov",
+          "sourceStart": 21.4,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Work opens on the waiting session's request, which then resumes"
+        },
+        {
+          "start": 19.5,
+          "duration": 7.0,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "Refreshed 2D aquarium composition"
+        },
+        {
+          "start": 26.5,
+          "duration": 3.4,
+          "source": "raw:island.mov",
+          "sourceStart": 12,
+          "sourceSha256": "57e6a915f28e08f91c1d65ec0701fea3d585c14888c554b895d549c27a642f31",
+          "proof": "End card over live aquarium"
+        }
+      ]
+    }
+  ],
+  "note": "The Mac Studio capture uses Always Show on an external display and example sessions. The web opening also demonstrates a simulated MacBook notch with Claude usage relayed by Node. The Store demo shows Codex only. The live display uses horizontal usage bars with either one or two providers."
+}

@@ -4,6 +4,59 @@ import SwiftUI
 #if os(macOS)
 import CoreLocation
 
+private struct SessionIslandSettings: View {
+    @ObservedObject var preferences: AppPreferences
+    @State private var displays = IslandDisplay.connected
+
+    var body: some View {
+        Group {
+            Picker("Session island", selection: $preferences.islandMode) {
+                Text("Automatic").tag(SessionIslandMode.automatic)
+                Text("Always Show").tag(SessionIslandMode.always)
+                Text("Off").tag(SessionIslandMode.off)
+            }
+            .accessibilityIdentifier("session-island-mode")
+            if preferences.islandMode == .always {
+                Picker("Island display", selection: $preferences.islandDisplayID) {
+                    Text("Main Display").tag("")
+                    ForEach(displays) { display in
+                        Text(verbatim: display.name).tag(display.id)
+                    }
+                    if missingDisplay {
+                        Text("Disconnected display").tag(preferences.islandDisplayID)
+                    }
+                }
+                .accessibilityIdentifier("session-island-display")
+            }
+            Text(detail)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            displays = IslandDisplay.connected
+        }
+    }
+
+    private var missingDisplay: Bool {
+        !preferences.islandDisplayID.isEmpty && !displays.contains { $0.id == preferences.islandDisplayID }
+    }
+
+    private var detail: LocalizedStringKey {
+        switch preferences.islandMode {
+        case .off: return "Use the menu bar icon to open Control Tower."
+        case .automatic:
+            return displays.contains { $0.physical != nil }
+                ? "Sessions and usage appear beside the camera. Choose Always Show to use another display."
+                : "No camera notch detected. Choose Always Show to see sessions and usage on this Mac."
+        case .always:
+            return missingDisplay
+                ? "Using the main display until the selected display reconnects."
+                : "Click the island at the top of the display to see sessions. Right-click for Control Tower."
+        }
+    }
+}
+
 @MainActor
 private final class WeatherLocationPicker: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     private let manager = CLLocationManager()
@@ -1000,8 +1053,10 @@ struct SettingsScreen: View {
             Button("Choose Notifications…") {
                 Task { await NotificationPermission.chooseFromUserAction() }
             }
+            Toggle("Play a separate sound for permission requests", isOn: $preferences.playPermissionWaitSound)
 
             Toggle("Open dashboard on launch", isOn: $preferences.openDashboardOnLaunch)
+            SessionIslandSettings(preferences: preferences)
 
             Picker("Menu bar icon", selection: $preferences.menuBarIconStyle) {
                 ForEach(AppPreferences.MenuBarIconStyle.allCases) { style in
@@ -1013,7 +1068,7 @@ struct SettingsScreen: View {
             // The user is reading this inside a window, so the Dock icon will
             // still be there after they flip it. Say so — otherwise the toggle
             // reads as broken at the exact moment it is switched on.
-            Text("Hides the Dock icon while no AgentDeck window is open. The icon comes back whenever you open one, so \u{2318}Tab keeps working. While it's hidden, Quit and Settings live in the menu bar icon.")
+            Text("Hides the Dock icon while no AgentDeck window is open. The icon comes back whenever you open one, so \u{2318}Tab keeps working. While it's hidden, Quit and Settings live in the menu bar icon, or in the notch's Control Tower when it stands in for the icon.")
                 .font(.system(size: 10))
                 .foregroundStyle(TerrariumHUD.subtext)
                 .fixedSize(horizontal: false, vertical: true)

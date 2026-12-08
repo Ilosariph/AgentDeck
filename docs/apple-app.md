@@ -62,7 +62,7 @@ timeline. Open Settings from the dashboard's gear icon or menu.
 
 ## macOS Menu Bar Popup
 
-On macOS the app always lives in the menu bar — one click reveals the full topology without taking over a window.
+When the notch island is unavailable or disabled, the app lives in the menu bar — one click reveals the full topology without taking over a window.
 
 <p align="center">
   <img src="media/macos-menubar-popup.png" width="720" alt="AgentDeck macOS menu bar popup — session list, Jump To quick actions, and UPSTREAM/DOWNSTREAM topology over the Dashboard aquarium">
@@ -71,6 +71,16 @@ On macOS the app always lives in the menu bar — one click reveals the full top
 - **Sessions** — live session list with agent, state, and model; per-row Jump To buttons open the Pixoo view, the Stream Deck Code view, the full Dashboard window, or reveal the session data folder in Finder
 - **Topology** — `UPSTREAM` (Claude Code hooks, OpenClaw Gateway, MLX, Ollama) and `DOWNSTREAM` (D200H, Pixoo, ESP32, Android) with LED dots driven by the shared `ProviderRailEvaluator`, so Settings / Dashboard / menu bar can never disagree about "is Claude connected?"
 - **Settings menu** — use the gear to open Settings, toggle **Start at Login**, or choose **Quit AgentDeck**.
+
+## Session status at the notch
+
+In Settings, **Session island** defaults to **Automatic**. It uses the camera notch when available and otherwise keeps the menu bar icon. Choose **Always Show** to put the island at the top center of any display. Select **Main Display** to follow the system setting or choose a specific monitor. If that monitor disconnects, the island moves to the main display until it reconnects. The left wing shows sessions and the lead agent. The right wing shows available Codex usage and adds a Claude row when the Node daemon supplies it. Hover for detail, click for waiting sessions first and all available usage windows, or right-click for Control Tower. Brief notices identify a session needing attention or completing a long turn.
+
+Select a session to return to a known Codex thread, Claude desktop chat or iTerm2 pane (**Go to session**). **Open** with an app name brings that running app forward without promising a particular tab. **Dashboard** opens the session in Work when no local destination can be verified. A Claude desktop chat requires a unique mapping from its CLI session to its desktop record. Without that mapping the app can still activate a verified host.
+
+The same policy applies when Swift serves the roster, when the Mac app connects to Node, and when both processes run. The app asks only the owner of the selected local connection. It discards responses after a handoff, checks the roster again on click and never searches a second daemon for a matching ID. Older Node versions without local lookup, remote sessions and ambiguous hosts use Dashboard. The island itself requires the Mac app to be running.
+
+Exact iTerm2 destinations require version 3.7 or later and an updated local Claude or Codex hook. Codex records the identity on session start and may prompt for hook trust. The menu-bar item returns when you choose **Off**.
 
 ## Connect to Bridge
 
@@ -115,6 +125,23 @@ may remain on your devices. On iPhone or iPad, **Remote settings → Stop
 receiving** clears that device's local summary and removes its notification
 subscription when it reaches iCloud. The Mac can continue sharing with your
 other devices.
+
+### Recover an interrupted sharing change
+
+Keep the original app data and open **Settings → Remote monitoring** on
+the Mac that started sharing. Reconnect to iCloud with the original Apple
+Account. **Stop sharing pending** means the Mac still needs to send the
+stopped state. **Remote deletion pending** means the next retry will remove
+the shared data and subscriptions. Retry the indicated operation only if
+you still intend it. A pending deletion also retries automatically.
+
+Reinstalling after moving local data aside can give the same Mac a new
+publisher identity. If the original installation still works, use it to
+finish the pending operation. To transfer ownership to a fresh installation,
+first decide whether to remove the previous remote history and subscriptions.
+Only the original owner can do that. If you only have a backup, preserve both
+copies of the app data. There is no automatic takeover or supported way to
+merge publisher records. Avoid deleting local session data to resolve this error.
 
 See the [privacy policy](https://puritysb.github.io/AgentDeck/#privacy) and the
 [technical description](apple-remote-observation.md) for data handling.

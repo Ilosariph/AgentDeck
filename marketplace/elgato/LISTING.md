@@ -2,14 +2,21 @@
 
 > **Live since 2026-07-28.** The product page is at
 > <https://marketplace.elgato.com/product/agentdeck-dce3806b-176e-40f2-be7d-e029bec0f464>,
-> and the public version is **2.1**. On 2026-11-21 the version list showed
-> **2.1.1 in review** with no publication date. Earlier: `1.8.1`
+> and lists **2.1.1**, published 2026-11-24 and checked 2026-12-06. Earlier: `1.8.1`
 > (2026-10-13), `1.8`
 > (released 2026-10-08 per the public product page, read 2026-10-11), `1.6`
 > (2026-10-03, 758.41 KB), `1.3`, `1.2` and `1.0.6`
 > (2026-08-18), `1.0.5` (2026-08-10), `1.0.4` (2026-08-05), `1.0.3` (2026-07-31)
 > and `1.0.2` (2026-07-28).
 > This file stays the source of the listing copy and asset inventory for future revisions.
+
+## 2.3.0 — package submitted, revised media prepared (2026-12-06)
+
+Keep automatic publication off and verify the four encoders on the DRM-processed build before publication.
+The [Stream Deck gallery](2.3.0/README.md) shows the physical controllers, session list, test approval and Stream Deck + controls.
+Run `node --import tsx scripts/generate-elgato-marketplace-assets.mts --video` to render the images and film.
+
+[Listing fields](2.3.0/listing.json) · [Image order, dimensions and package SHA-256](2.3.0/media-selection.json)
 
 ## 2.1.1 — submitted 2026-11-16
 

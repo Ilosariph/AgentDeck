@@ -3,6 +3,7 @@ export const ANTIGRAVITY_POLICY = {
   "headBytes": 65536,
   "tailBytes": 524288,
   "metadataBytes": 131072,
+  "conversationMetadataBytes": 4194304,
   "maxDirectories": 256,
   "maxSessions": 32,
   "maxTurns": 64,
@@ -28,11 +29,17 @@ export const ANTIGRAVITY_POLICY = {
   "activityMetadataBytes": 16384,
   "activityUserStepType": 14,
   "activityWorkingStatuses": [
+    1,
     2,
     8
   ],
+  "activityWaitingStatuses": [
+    9
+  ],
   "activityIdleStatuses": [
-    3
+    3,
+    6,
+    7
   ],
   "activityCreatedAtField": 1,
   "activityProtoFields": 128,
@@ -46,5 +53,16 @@ export const ANTIGRAVITY_POLICY = {
   "activityProgressOps": 1000,
   "activitySchemaColumns": 64,
   "activityWalHeaderBytes": 32,
-  "activityColdMaxBytes": 67108864
+  "activityColdMaxBytes": 67108864,
+  "backgroundToolTypes": [
+    "RUN_COMMAND"
+  ],
+  "backgroundStartPattern": "running as a background task with task id: ([^\\s]{1,256})",
+  "backgroundCommandPattern": "\\nTask Description: ([^\\n]{1,4096})",
+  "backgroundEndPatterns": [
+    "\\bsender=([^\\s]{1,256}) priority=",
+    "Task \"([^\"\\s]{1,256})\" cancelled\\.",
+    "\\nTask: ([^\\s]{1,256})\\nStatus: (?!RUNNING\\b)[A-Z]"
+  ],
+  "maxBackgroundItems": 32
 } as const;

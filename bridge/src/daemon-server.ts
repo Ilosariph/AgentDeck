@@ -16,7 +16,7 @@ import { CiWaitTracker, ciWaitLabel, CI_WAIT_LIFECYCLE } from '@agentdeck/shared
 import { BackgroundWorkTracker, applyBackgroundWorkHookOp, backgroundWorkHookOp, isBackgroundWorkHookEvent } from '@agentdeck/shared';
 import { resolveZaiApiKey } from './zai-usage.js';
 import { updateDaemonSetting } from './daemon-settings.js';
-import { startPersonalVoiceTurn } from './personal-voice-turn.js';
+import { DeckVoiceQueue, startPersonalVoiceTurn, startGatewayVoiceTurn } from './personal-voice-turn.js';
 import { transcribeDeviceAudio, type VoiceTranscriptionSettings } from './device-transcription.js';
 /**
  * AgentDeck Daemon — the hub every dashboard and device connects to.
@@ -48,7 +48,9 @@ import { deliverOrientation, OrientationRequestError, parseEsp32Layout } from '.
 import { OpenClawAdapter } from './adapters/openclaw.js';
 import { BridgeLogStream } from './log-stream.js';
 import { distBuildId } from './daemon-build-identity.js';
-import { PassiveSessionObserver, codexRolloutSummaryForSession, collectProcessInfo, type ProcInfo } from './passive-observer.js';
+import { LocalSessionOrigins, trustedOriginRequest } from './local-session-origin.js';
+import { PassiveSessionObserver, antigravityBackgroundTasks, codexRolloutSummaryForSession, collectProcessInfo, type ProcInfo } from './passive-observer.js';
+import { AntigravityBackgroundFeed } from './antigravity-background.js';
 import { claudeBackgroundRoleForHook, isClaudeSpareHook, isParkedClaudeSession, parkedClaudeSessionId } from './claude-spare-hooks.js';
 import { CodexExecChildren, type CodexExecChild, type ExecChildPeer } from './codex-exec-children.js';
 import { ClaudeBackgroundTasks } from './claude-background-tasks.js';
@@ -249,6 +251,7 @@ import { rgbToBmp, pixooLiveHtml } from './pixoo/pixoo-preview.js';
 import { enableDebugLog, debug, debugThrottled } from './logger.js';
 import { LegacyRearmLedger } from './legacy-rearm-ledger.js';
 import { CodexOtelTracker, CODEX_OTEL_TRACES_PATH, spanNameSummary } from './codex-otel.js';
+import { CodexDesktopApprovals } from './codex-desktop-status.js';
 import { CodexHookReplayGuard } from './codex-hook-replay.js';
 import { HookCodexSessions, buildCodexPermissionQuestion } from './hook-codex-sessions.js';
 import { HubStateDriverTracker, resolveHubFrameIdentity, shapeHubFrame } from './hub-state-identity.js';
@@ -1913,6 +1916,7 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
   // the rest of startup finishes. A later `const` would leave that window
   // throwing on the temporal dead zone.
   const passiveSessionObserver = new PassiveSessionObserver();
+  const localOrigins = new LocalSessionOrigins();
   const claudeInbox = new ClaudeInbox();
   let observedDeliveryStopped = false;
   const voiceDeliveryGenerations = new Map<string, string>();
@@ -2291,6 +2295,19 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
     }
     const parsedUrl = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
     const pathname = parsedUrl.pathname;
+
+    if (req.method === 'GET' && pathname === '/local/session-origin') {
+      if (!trustedOriginRequest(req)) {
+        res.writeHead(403); res.end(); return;
+      }
+      const id = parsedUrl.searchParams.get('id') ?? '';
+      void localOrigins.lookup(id).catch(() => undefined).then(origin => {
+        if (res.destroyed) return;
+        res.writeHead(origin ? 200 : 404, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(origin ?? {}));
+      });
+      return;
+    }
 
     // Full health — only reachable same-machine or with a valid pairing token
     // (the LAN gate above serves unauthenticated peers buildPublicHealth
@@ -3831,6 +3848,9 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
           return;
         }
         const { boundary, agentType: hookAgentType } = classifyObservedHookEvent(eventName, mapped);
+        if (trustedOriginRequest(req)) {
+          localOrigins.note(hookAgentType, json.session_id, boundary, headerPid, req.headers['x-agentdeck-iterm-session']);
+        }
         if (hookAgentType === 'claude-code' && isLocalConnection(req.socket.remoteAddress ?? '') && localTrustOf(req) === 'trusted') {
           claudeInbox.note(json.session_id, Number(json.agentdeck_pid), req.headers['x-agentdeck-inbox'], json.transcript_path, boundary === 'session_end');
         }
@@ -5778,9 +5798,18 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
       }).finally(() => ciProbes.delete(id));
     }
   };
+  const antigravityBackground = new AntigravityBackgroundFeed();
   const coordinationTick = () => {
     // A lost background finish must not hold a creature working forever.
     if (backgroundWork.reap(Date.now()).length > 0) core.maybeBroadcastSessionsList();
+    // Antigravity has no hooks: its background commands come from the
+    // transcript the passive scan already read, into the same trackers.
+    const agNow = Date.now();
+    const ag = antigravityBackground.sync(antigravityBackgroundTasks, backgroundWork, ciWaits, agNow);
+    for (const id of ag.unconfirmed) {
+      core.bridgeTimeline.addEntry({ ts: agNow, type: 'scheduled', raw: 'CI watcher ended · result unconfirmed', sessionId: id, summaryKind: 'none' });
+    }
+    if (ag.changed) core.broadcastSessionsList().catch(() => {});
     pollCiWaits();
     const peers = coordination.mergePeers(passiveSessionObserver.collect([])
       .filter((s) => typeof s.pid === 'number' && s.pid > 0)
@@ -6105,6 +6134,8 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
   // ===== Gateway adapter lifecycle =====
   // (gatewayAdapter + gatewayConnecting declared earlier, before HTTP server)
 
+  const desktopApprovals = new CodexDesktopApprovals(() => core.maybeBroadcastSessionsList());
+
   // Inject OpenClaw virtual session only after Gateway authentication succeeds.
   // Reachability alone is a topology signal, not proof that commands can route.
   core.setSessionsEnricher((sessions) => {
@@ -6120,10 +6151,10 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
     // observer. See bridge/src/codex-otel.ts.
     // Claude hooks correct only existing row state/tool before awaiting wins.
     const passive = hookClaudeSessions.applyTo(passiveSessionObserver.collect(sessions));
+    const voiceSettings = loadDaemonSettings().voice as {claudeDelivery?: unknown} | undefined;
+    const desktopObserved = desktopApprovals.applyTo(hookCodexSessions.applyTo(codexOtel.applyTo(passive)));
     const observed = applyAwaitingOverlayToObserved(
-      hermesSessions.applyTo(hookOpenCodeSessions.applyTo(
-        hookCodexSessions.applyTo(codexOtel.applyTo(passive)),
-      )),
+      hermesSessions.applyTo(hookOpenCodeSessions.applyTo(desktopObserved)),
     )
       .map((s) => {
         // Steering feedback for observed Claude sessions: devices render
@@ -6148,6 +6179,8 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
         return {
           ...s,
           ...(tmuxRequestId ? { requestId: tmuxRequestId } : {}),
+          voiceInputRoute: voiceSettings?.claudeDelivery !== 'terminal' && claudeInbox.hasTarget(uuid, s.pid)
+            ? 'peer-first' as const : 'terminal' as const,
           liveAnswerable,
           ...(snap.stopRequested ? { stopRequested: true } : {}),
           ...(snap.queuedDirectives > 0 ? { queuedDirectives: snap.queuedDirectives } : {}),
@@ -6199,6 +6232,8 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
     });
     // Feed the pin store's liveness tracking (lastSeenAt → TTL GC) and the
     // /sessions/order prefix resolver with the observed ids this pass produced.
+    localOrigins.update(observed, passiveSessionObserver.processSnapshot().capturedAt,
+      new Set([...localIds, ...remote.map(s => s.id), ...relayedIds]));
     lastObservedRosterIds = observed.map((s) => s.id);
     sessionOrder.noteSeen(lastObservedRosterIds);
     // SSOT: inject iff Gateway is authenticated (gatewayConnected). Reachability
@@ -7873,6 +7908,33 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
     }, sink);
   };
 
+  // OpenClaw may fold a second chat.send into an active run. Keep completed
+  // recordings independent and serialize dispatch and playback on the host.
+  const deckVoiceQueue = new DeckVoiceQueue();
+  function enqueueDeckVoice(text: string): void {
+    const adapter = gatewayAdapter;
+    const key = adapter?.deckConversationKey;
+    if (!adapter || !adapter.isAlive() || !key) throw new Error('gateway_unavailable');
+    const id = randomUUID();
+    log(`[agentdeck] deck voice queued id=${id} chars=${text.length}`);
+    void deckVoiceQueue.enqueue(async () => {
+      if (adapter !== gatewayAdapter || !adapter.isAlive()) throw new Error('gateway_disconnected');
+      const turn = await startGatewayVoiceTurn(adapter, text, key, id);
+      log(`[agentdeck] deck voice accepted id=${id} run=${turn.runId}`);
+      const answer = await turn.completion;
+      log(`[agentdeck] deck voice answered run=${turn.runId} chars=${answer.length}`);
+      const cfg = loadDaemonSettings().voice as { speakReplies?: boolean; speakFullReply?: boolean; locale?: string } | undefined;
+      if (cfg?.speakReplies === false) return;
+      const spoken = spokenDigest(answer, { full: cfg?.speakFullReply === true });
+      if (!spoken) return;
+      await speakWithHelper(spoken, cfg?.locale ? { locale: cfg.locale } : {});
+      log(`[agentdeck] deck voice played run=${turn.runId} chars=${spoken.length}`);
+    }).catch(error => {
+      log(`[agentdeck] deck voice failed id=${id}: ${String(error).slice(0, 140)}`);
+      if (!hostPttBusy) broadcastVoiceState('error', { sessionId: 'openclaw-gateway', error: String(error).slice(0, 140) });
+    });
+  }
+
   const finishVoiceCapture = async (
     captured: {
       wavPath: string;
@@ -7991,6 +8053,11 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
           }
           if (text && sessionId) {
             if (sessionId === 'openclaw-gateway') {
+              if (sink === hostSpeakerSink) {
+                enqueueDeckVoice(text);
+                broadcastVoiceState('idle', { sessionId, text, deliveryStatus: null });
+                return;
+              }
               // The gateway session has no bridge port: the generic
               // session_command path focuses a relay that can never connect
               // and silently drops the prompt while this function reported
@@ -8402,7 +8469,7 @@ export async function startDaemon(opts: DaemonOptions): Promise<void> {
       () => connectGatewayAdapter(),
       () => { if (gatewayAdapter && !gatewayAdapter.isAlive()) disconnectGatewayAdapter(); },
     );
-    core.startGatewayHealthCheck();
+    core.startGatewayHealthCheck(300_000, 5000, () => gatewayAdapter?.fetchHealth() ?? Promise.resolve(null));
   }
   core.startUsageTick();
   core.startApiUsagePolling(60_000, () => fetchUsageRelayed(port));

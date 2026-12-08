@@ -47,22 +47,31 @@ Use your Mac or terminal on its own, then add the displays that fit your desk.
   <a href="https://puritysb.github.io/AgentDeck/design-system/">Design system</a>
 </p>
 
-## AgentDeck · 2.0 product tour
+## Find the session that needs you
 
-[![AgentDeck product tour: sessions, collaboration, usage, real answers, evaluation and devices](docs/media/current/agentdeck-200-product-tour-preview.gif)](https://puritysb.github.io/AgentDeck/#product-tour)
+[![The session island opens on an external display when an agent needs an answer](docs/media/current/agentdeck-230-mac-preview.gif)](https://puritysb.github.io/AgentDeck/#mac-230)
 
-A **2 minute 24 second** tour of the whole workflow: parallel agent sessions,
-per-session history and CI waiting, collaboration, usage windows, original choices
-and one-time approval, voice and native agent controls, task evaluation and
-recorded evidence, then the roles of keypads, tablets, e-ink and small displays.
+See live sessions and usage at your MacBook’s notch or at the top of any
+display. On a Mac without a notch, open **Settings → Dashboard → Session island**,
+choose **Always Show**, then pick a monitor. When an agent needs an answer,
+the island opens and lists waiting sessions first. Select a session to see
+its request in Work or return to a supported workspace.
 
-Actual Mac/iPad UI and production renderers use fictional activity; the phone
-control chapter uses a real local OpenCode execution. Static captures and older
-hardware photographs are labeled in the video. It was recorded on
-2.0 builds, with English, Korean and Japanese captions; released downloads retain
-their channel versions. CloudKit/Watch remains a separate development experiment.
+[Watch the one-minute overview](https://puritysb.github.io/AgentDeck/#mac-230) ·
+[Mac App Store](https://apps.apple.com/app/id6784822497?pt=128040795&ct=github-readme-202610&mt=8)
+
+*The demo shows example sessions, a simulated camera notch and the virtual island.
+The Node daemon supplies the Claude usage shown alongside Codex usage.*
+
+## Answer a request and follow the result
+
+When an agent asks to run tests, read the original question and approve one
+run from a supported controller. Follow the result in the session timeline.
+The full tour also shows how to check usage, review task history and choose
+a display for your desk.
 
 [Watch the captioned product tour](https://puritysb.github.io/AgentDeck/#product-tour) ·
+[Watch the 52-second Mac introduction](https://puritysb.github.io/AgentDeck/#mac-intro) ·
 [Choice and approval detail](https://puritysb.github.io/AgentDeck/#controller-workflow) ·
 [Aquarium detail](https://puritysb.github.io/AgentDeck/#current-habitat) ·
 [Device captures](https://puritysb.github.io/AgentDeck/hardware/#current-captures) ·
@@ -82,7 +91,7 @@ The Mac app includes its own daemon and needs no Node.js. Enable your agent
 integrations in Settings, then run your agents normally.
 
 Pair iPhone or iPad with the local daemon for live sessions and supported
-controls. With AgentDeck 2.2.0, you can also enable **Remote monitoring** on a
+controls. You can also enable **Remote monitoring** on a
 Mac and read its activity over private iCloud on iPhone, iPad, and Apple Watch
 using the same Apple Account. [Set up Remote monitoring](docs/apple-app.md#remote-monitoring-via-icloud).
 
@@ -146,6 +155,20 @@ D200X support covers LCD keys, not encoders. See the
 [hardware compatibility matrix](docs/hardware-compatibility.md) for model-specific limits.
 
 [**Browse device photos and live previews →**](https://puritysb.github.io/AgentDeck/hardware/)
+
+### OpenClaw on three decks
+
+Hold **VOICE** and speak into your Mac’s microphone. Once transcription finishes, you can record the next prompt while OpenClaw answers the first. With spoken replies enabled, you hear a reply for each turn. **GATEWAY** opens the dashboard. The OpenClaw key beside **BACK** shows the current state.
+
+| Stream Deck | Stream Deck+ | Ulanzi D200H |
+|---|---|---|
+| [![Stream Deck OpenClaw keys](docs/media/openclaw-keys-stream-deck.jpg)](docs/media/openclaw-keys-stream-deck.jpg) | [![Stream Deck+ OpenClaw keys](docs/media/openclaw-keys-stream-deck-plus.jpg)](docs/media/openclaw-keys-stream-deck-plus.jpg) | [![Ulanzi D200H OpenClaw keys](docs/media/openclaw-keys-d200h.jpg)](docs/media/openclaw-keys-d200h.jpg) |
+
+The top of each panel is a hardware photo taken before the update. The bottom shows the December 5, 2026 development build rendering the same example turn on each layout. On Stream Deck+, **VOICE** is the second key in the second row. On Stream Deck and D200H, it is the first.
+
+For observed Claude Code sessions, **PEER VOICE / inbox first** tells you before recording that Claude may receive your words as a teammate message. On macOS, selecting a status-only Antigravity session brings its window forward when AgentDeck can locate it. The deck returns to the session list after 60 seconds of uninterrupted idle time with nothing awaiting your response.
+
+[Key positions and control behavior](docs/streamdeck-layout.md#openclaw-on-three-decks) · [Photo and render sources](marketplace/drafts/2026-12-05-deck-controls/sources.json)
 
 ## A dashboard that feels alive
 

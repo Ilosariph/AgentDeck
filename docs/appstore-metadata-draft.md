@@ -12,6 +12,145 @@ Copy-ready text for the App Store Connect submission form. Each field respects A
 **Content Rating**: 4+ (no user-generated content, no ads, no external links to age-restricted sites)
 **Price**: Free
 
+## Prepared macOS 2.3.0 update text
+
+Candidate copy for the release after macOS 2.2.4. Match it to the signed build
+and the [notch storyboard](../apple/appstore-submission/APP_PREVIEW_STORYBOARD.md#notch-mode-for-the-next-macos-release).
+
+### English — macOS What's New
+
+```text
+• See sessions and usage beside the camera on a MacBook with a notch. On any Mac, choose Session island → Always Show in Settings and select a display. Click the island to see waiting sessions first, or right-click for Control Tower.
+• Click a session to return to its running app. For local Claude Code and Codex sessions, iTerm2 3.7 or later can open the original tab or pane when the updated hook identifies it. Sessions without a known local destination open in the Dashboard.
+• Aquarium residents share the visible water more evenly. On Mac with spoken replies enabled, OpenClaw can now read the answer to each consecutive dictation.
+• The same setting adds “Open session” to the menu-bar session list’s context menu, including on displays without a notch.
+```
+
+### Korean — macOS 새로운 기능
+
+```text
+• 노치가 있는 MacBook에서는 카메라 양옆에 세션과 사용량이 보입니다. 노치가 없는 Mac에서도 설정의 Session island에서 Always Show를 선택하고 표시할 모니터를 지정할 수 있습니다. 아일랜드를 클릭하면 응답을 기다리는 세션이 먼저 보이고, 보조 클릭하면 Control Tower가 열립니다.
+• 세션을 클릭하면 작업하던 앱으로 돌아갑니다. 로컬 Claude Code와 Codex 세션의 경우, 업데이트된 훅이 위치를 확인하면 iTerm2 3.7 이상에서 해당 탭이나 패널로 이동합니다. 이동할 곳을 확인할 수 없는 세션은 대시보드에서 열립니다.
+• 수족관의 개체들이 화면에 고르게 배치됩니다. 음성 읽기를 켜면 OpenClaw에 연이어 말한 각 질문의 답을 들을 수 있습니다.
+• 같은 설정을 켜면 노치가 없는 화면에서도 메뉴 막대에서 세션을 보조 클릭해 “Open session”을 선택할 수 있습니다.
+```
+
+### Japanese — macOS このバージョンの新機能
+
+```text
+• ノッチのある MacBook では、カメラの両側にセッションと使用量が表示されます。ノッチのない Mac でも、設定の「Session island」で「Always Show」を選び、表示先を指定できます。クリックすると応答待ちのセッションが先頭に並び、副クリックすると Control Tower が開きます。
+• セッションをクリックすると、作業していたアプリに戻ります。ローカルの Claude Code と Codex のセッションでは、更新されたフックで場所を特定できると、iTerm2 3.7 以降で元のタブやペインが開きます。移動先を特定できない場合は、ダッシュボードでセッションが開きます。
+• 水槽では各セッションの生き物が重なりにくくなりました。読み上げを有効にすると、OpenClawに続けて話した質問ごとに回答が再生されます。
+• 同じ設定を有効にすると、ノッチのない画面でもメニューバーのセッション一覧で対象のセッションを副クリックし、「Open session」を選べます。
+```
+
+## Prepared macOS 2.2.4 update text
+
+Candidate copy for the Mac App Store. Verify the signed build and inherited
+media before delivery.
+
+### English — macOS What's New
+
+```text
+• Hear when an agent needs permission. Enable the separate permission-request sound in Settings. This includes Claude Code sessions you start yourself when Claude reports a permission prompt.
+• Antigravity now distinguishes work in progress from requests waiting for your input. Cancelled or failed steps stop showing as active.
+• OpenClaw health comes directly from the connected Gateway. If the latest response cannot confirm its health, AgentDeck keeps the last confirmed state.
+• The Mac app hands over port 9120 to the CLI daemon more reliably when a connected device stops responding.
+```
+
+### Korean — macOS 새로운 기능
+
+```text
+• 에이전트가 권한 승인을 기다릴 때 소리로 알 수 있습니다. 설정에서 권한 요청 전용 알림음을 켜세요. 직접 실행한 Claude Code 세션도 Claude가 권한 요청을 알리면 소리가 납니다.
+• Antigravity에서 작업 중인 세션과 입력을 기다리는 세션을 구분해 표시합니다. 취소되거나 실패한 단계는 진행 중 표시를 해제합니다.
+• 연결된 OpenClaw Gateway에서 상태를 직접 확인합니다. 새 응답으로 상태를 확인할 수 없으면 마지막으로 확인된 상태를 유지합니다.
+• 연결된 기기가 응답을 멈춰도 Mac 앱이 CLI 데몬에 포트 9120을 더 안정적으로 넘깁니다.
+```
+
+### Japanese — macOS このバージョンの新機能
+
+```text
+• エージェントが権限の承認を待っているときに、音で知らせます。設定で権限リクエスト用の通知音を有効にしてください。自分で起動した Claude Code のセッションでも、Claude が権限リクエストを報告すると通知音が鳴ります。
+• Antigravity で作業中のセッションと入力待ちのセッションを区別して表示します。キャンセルまたは失敗した処理は作業中の表示から外れます。
+• 接続中の OpenClaw Gateway から状態を直接取得します。最新の応答で状態を確認できない場合は、最後に確認できた状態を表示します。
+• 接続機器が応答しなくなった場合も、Mac アプリから CLI デーモンへのポート 9120 の引き継ぎが安定しました。
+```
+
+## Prepared iOS 2.3.0 update text
+
+### English — iOS What's New
+
+```text
+The 3D aquarium gives you a clearer view of the bottom. OpenClaw appears larger when there’s room and scales down as more sessions join. In 2D, residents spread out along the sand.
+```
+
+### Korean — iOS 새로운 기능
+
+```text
+3D 수족관에서 바닥 쪽이 더 잘 보입니다. 자리가 넉넉할 때는 OpenClaw가 크게 보이고, 세션이 늘면 크기가 줄어듭니다. 2D 수족관에서는 모래 위 크리처들이 서로 겹치지 않도록 간격을 조절합니다.
+```
+
+### Japanese — iOS このバージョンの新機能
+
+```text
+3D水槽の底が見やすくなりました。スペースに余裕があるときはOpenClawが大きく表示され、セッションが増えると小さくなります。2D水槽では砂の上の生き物が重なりにくいように間隔を調整します。
+```
+
+## Prepared iOS 2.2.1 update text
+
+### English — iOS What's New
+
+```text
+• On iPhone Duo, the Dashboard adjusts to book and tabletop positions to keep attention cards clear of the fold.
+• On Apple Watch, see sessions that need your input in the app, complications and Smart Stack. Tap a complication to open the matching view. Offline, the Watch can show the last saved update.
+```
+
+### Korean — iOS 새로운 기능
+
+```text
+• iPhone Duo를 책처럼 펼치거나 반쯤 접어 세워 두면 대시보드가 화면 접힘에 맞춰 배치됩니다. 입력을 기다리는 세션 카드가 접히는 부분을 피해서 표시됩니다.
+• Apple Watch 앱, 컴플리케이션, 스마트 스택에서 입력 대기 세션을 확인할 수 있습니다. 컴플리케이션을 탭하면 해당 화면이 열립니다. 오프라인에서는 마지막으로 저장한 업데이트를 볼 수 있습니다.
+```
+
+### Japanese — iOS このバージョンの新機能
+
+```text
+• iPhone Duo をブックスタイルや卓上スタイルで使うと、ダッシュボードが折り目に合わせてレイアウトを調整し、入力待ちのカードが折り目に重ならないように表示します。
+• Apple Watch のアプリ、コンプリケーション、スマートスタックで入力待ちのセッションを確認できます。コンプリケーションをタップすると対応する画面が開きます。オフライン時は最後に保存した更新を表示できます。
+```
+
+## Prepared macOS 2.2.3 update text
+
+For the Mac App Store update after public macOS 2.2.2. The version reuses the
+[verified macOS media](../apple/appstore-submission/macos-next/selection.json).
+
+### English — macOS What's New
+
+```text
+• OpenCode 2.x sessions appear again with their working state and approval requests. AgentDeck updates the OpenCode observer it installed; restart OpenCode once to load it.
+• Background shells and subagents in OpenCode, and background commands in Antigravity, now count as background work. A background CI watch shows as a CI wait.
+• Antigravity conversations are named after their project folder.
+• iDotMatrix and Timebox displays show the Antigravity creature in color.
+```
+
+### Korean — macOS 새로운 기능
+
+```text
+• OpenCode 2.x 세션이 다시 작업 상태와 승인 요청과 함께 표시됩니다. AgentDeck이 설치한 OpenCode 관찰 플러그인을 자동으로 업데이트하며, OpenCode를 한 번 다시 시작하면 적용됩니다.
+• OpenCode의 백그라운드 셸과 서브에이전트, Antigravity의 백그라운드 명령이 백그라운드 작업으로 집계됩니다. 백그라운드에서 CI를 지켜보는 명령은 CI 대기로 표시됩니다.
+• Antigravity 대화가 프로젝트 폴더 이름으로 표시됩니다.
+• iDotMatrix와 Timebox 디스플레이에서 Antigravity 크리처가 컬러로 표시됩니다.
+```
+
+### Japanese — macOS このバージョンの新機能
+
+```text
+• OpenCode 2.x のセッションが、作業状態と承認リクエストとともに再び表示されるようになりました。AgentDeck がインストールした OpenCode 観測プラグインは自動で更新されます。OpenCode を一度再起動すると反映されます。
+• OpenCode のバックグラウンドシェルとサブエージェント、Antigravity のバックグラウンドコマンドがバックグラウンド作業として集計されます。バックグラウンドで CI を監視するコマンドは CI 待ちとして表示されます。
+• Antigravity の会話がプロジェクトフォルダ名で表示されるようになりました。
+• iDotMatrix と Timebox のディスプレイで、Antigravity の生き物がカラーで表示されます。
+```
+
 ## Prepared macOS 2.2.2 update text
 
 For the Mac App Store draft. The localized notes cover changes since public
@@ -20,6 +159,7 @@ macOS 2.2.0. The draft uses the [verified macOS media](../apple/appstore-submiss
 ### English — macOS What's New
 
 ```text
+• The Dashboard keeps showing your session creatures in the 2D aquarium while the 3D scene starts or resumes.
 • Compatible devices connected over optional TLS can follow display power and dimming when you grant the device access to display state.
 • The Mac App Store page brings back the aquarium preview and adds screenshots of the Dashboard, attention requests and Work.
 ```
@@ -27,6 +167,7 @@ macOS 2.2.0. The draft uses the [verified macOS media](../apple/appstore-submiss
 ### Korean — macOS 새로운 기능
 
 ```text
+• 3D 수조가 열리거나 다시 표시될 때, 3D 화면이 준비될 때까지 2D 수조에서 세션 크리처를 계속 볼 수 있습니다.
 • TLS로 연결한 호환 기기에 화면 상태 읽기 권한을 부여하면, 기기가 화면 켜짐·꺼짐과 밝기 조절 상태를 반영할 수 있습니다.
 • Mac App Store 페이지에 수조 프리뷰가 돌아왔습니다. 대시보드, 응답 대기 상태, Work를 보여 주는 스크린샷도 보강했습니다.
 ```
@@ -34,6 +175,7 @@ macOS 2.2.0. The draft uses the [verified macOS media](../apple/appstore-submiss
 ### Japanese — macOS このバージョンの新機能
 
 ```text
+• 3D 水槽の起動時や再表示時は、3D 画面の準備ができるまで、2D 水槽でセッションの生き物を確認できます。
 • オプションの TLS 接続を使う対応デバイスに表示状態の読み取りを許可すると、画面のオン・オフや調光状態を反映できるようになりました。
 • Mac App Store ページに水槽のプレビューが戻りました。ダッシュボード、応答待ち、Work のスクリーンショットも追加しました。
 ```

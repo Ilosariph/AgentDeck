@@ -30,6 +30,14 @@ Both are described in [install.md § What `npx @agentdeck/setup` does](install.m
 > (Ctrl-C, Shift+Tab, cursor), typing into the terminal on Windows, or terminal-only
 > telemetry. Those have no daemon-first equivalent.
 
+For a normally launched `claude` session, Attention shows a tool permission
+request when Claude reports that it is waiting. Answer that request in Claude's
+terminal. To respond to a managed Claude Code tool prompt on iPhone or iPad,
+start `agentdeck claude` on the host, pair the mobile app with that CLI daemon
+on the same network, then choose from the options in Attention. The iCloud
+Remote tab provides read-only monitoring. AgentDeck Dashboard requires iOS 17
+or iPadOS 17 or later.
+
 Lifecycle compatibility: Claude Code `>=2.1.50` and Codex CLI `>=0.141.0` are
 the supported hook baselines. All same-major AgentDeck clients remain wire-compatible;
 older agent CLIs can still run in the managed terminal, but their lifecycle
@@ -247,7 +255,7 @@ Enterprise and shared-network posture](daemon.md#enterprise-and-shared-network-p
 
 | Command | Description |
 |---------|-------------|
-| `agentdeck dashboard` | TUI monitoring dashboard (alias: `dash`): sessions with state, model/effort/permission, CI waits and subagents; per-provider usage; aquarium; activity feed. Sessions that need you are listed first. Keys: `n` next request, `↑↓` select, `tab` switch focus (narrow: next panel), `⏎` detail, `f` follow the selected session, `1-9` switch managed session, `?` help |
+| `agentdeck dashboard` | TUI monitoring dashboard (alias: `dash`): sessions with state, model/effort/permission, CI waits and subagents; per-provider usage; aquarium; activity feed. Sessions that need you are listed first. Keys: `n` next request, `↑↓` select, `tab` switch focus (narrow: next panel), `⏎` detail, `f` follow the selected session, `z` reef view (aquarium fills the screen), `1-9` switch managed session, `?` help. Animates at 20 fps (10 over SSH); `AGENTDECK_TUI_FPS` overrides |
 | `agentdeck devices` | Connected devices (WS, ESP32, Pixoo, Timebox, ADB) |
 | `agentdeck qr` | Pairing QR code + URL |
 | `agentdeck pair` | Pair a device with a one-time code — no camera, no cable (`-t <seconds>`, `-n <devices>`) |

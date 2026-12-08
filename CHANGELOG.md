@@ -45,13 +45,89 @@ bumped, superseded by 1.0.17, and never published, so it exists only in git.
 
 ## Unreleased
 
-- **Terminal dashboard.** The session list now leads with sessions that need
-  you, then working, then idle, with a caption per group, as the Work screen
-  does. It opens on the first request, and `n` jumps to the next one with its
-  detail open. Cards show model, activity and context whenever the column has
-  room, and a waiting session always shows its question. A task title and its
-  identical first prompt no longer appear as two activity rows. Hotkeys `1-9`
-  keep their numbers.
+## 2026-12-07 — npm 2.3.2
+
+- The Mac session island can return to a local session when the Node daemon
+  owns the connection. The lookup accepts only local requests and excludes
+  remote sessions. The Mac app checks the destination again on click.
+
+## 2026-12-06 — Android 2.3.0
+
+- **Aquarium framing.** OpenClaw grows when there is room in the 3D aquarium.
+  The camera looks lower so you can see the residents near the sand.
+  In 2D, OpenClaw stays above the sand even when it rests.
+
+- **Android aquarium.** A session waiting for a CI result shows `WAIT`
+  without a question mark. A CI wait is distinct from a request that
+  needs your answer.
+
+## 2026-12-06 — Apple 2.3.0 (macOS, iOS and iPadOS)
+
+- **iPhone and iPad aquarium.** The 3D camera keeps the bottom dwellers in view.
+  OpenClaw has more room in small groups and scales down as the tank fills.
+  In 2D, residents spread out along the sand.
+
+- **macOS notch island.** On a MacBook display with a camera notch, AgentDeck
+  grows out of the notch: the left side shows the lead agent and one mark per
+  session. The right side shows available Codex usage and adds a Claude row
+  when the Node daemon supplies it. Hover to see more, click to open sessions and
+  every usage window, and get a brief notice when a session needs you or
+  finishes a long turn. While the island is shown it replaces the menu bar
+  icon. Right-click it for Control Tower. In Settings, choose **Session island**
+  → **Always Show** to use any monitor, including one without a notch.
+  **Automatic** follows the camera notch and **Off** keeps the menu bar icon. Selecting a session returns to an
+  identified Codex thread, Claude chat, iTerm2 pane or running host app.
+  Other sessions open in the Dashboard.
+
+- **macOS aquarium refresh.** Residents of different kinds no longer pile on
+  top of each other: a Claude robot, a Codex cloud and an OpenCode ring keep
+  their distance, name tags stay readable, and nearer residents paint over the
+  ones behind them. Resting residents stand on the sand line with a soft
+  shadow instead of sinking behind the timeline, and in 3D the camera frames
+  the bottom residents above it. OpenClaw uses the available foreground space and still scales down on a crowded floor. A session that needs you wears a small amber
+  badge instead of a large grey bubble, the colored glow around working
+  residents is now pale food flakes, the neon tetras look like fish, the 3D
+  school is smaller and swims around residents and their tags, and the Claude
+  robot blinks.
+
+- With spoken replies on, dictate again to OpenClaw after transcription. The built-in daemon queues each turn and plays its matching Gateway reply.
+
+## 2026-12-06 — npm 2.3.1
+
+- Run `agentdeck dashboard` and press `z` to expand the aquarium. A school of fish swims around the agents. Working agents leave a trail, and an amber halo marks a session that needs you.
+- The terminal redraws changed cells at up to 20 fps locally or 10 fps over SSH. Set `AGENTDECK_TUI_FPS` to a value from 1 to 60 to adjust the rate. Terminals without truecolor use 256 colors.
+
+## 2026-12-06 — npm 2.3.0
+
+- On Mac, consecutive OpenClaw dictations are queued by Gateway run so each receives its own spoken answer.
+- Updated Claude and Codex hooks record terminal identity when available. Returning to a supported session can focus its original workspace. Observed Claude inbox delivery retains its teammate semantics.
+- Refresh enabled integrations after updating and restart OpenCode to load its updated observer.
+
+## 2026-12-06 — Stream Deck 2.3.0
+
+- OpenClaw shows its state or current tool on the brighter creature beside BACK. VOICE stays available during a reply. On Stream Deck Mini it moves one key left so STOP stays within reach.
+- On Mac, hold VOICE and speak into the Mac microphone. With a daemon that queues Gateway voice turns, you can record again after transcription and hear a separate reply for each prompt when speech is enabled.
+- Read the route before dictating to observed Claude Code. PEER VOICE / inbox first means Claude may receive the transcript as a teammate message. Select a supported status-only session such as Antigravity to bring its window forward when AgentDeck can identify it.
+- The deck returns to the session list after 60 uninterrupted seconds of idle time. Recording, open choices and pending work keep the detail view open.
+
+## 2026-12-06 — Ulanzi 2.3.0
+
+- On D200H, GATEWAY opens the OpenClaw dashboard from the fourth key on the top row. The brighter creature beside BACK shows routing or the current tool. MODEL, THINKING and VOICE stay accessible while OpenClaw works.
+- On Mac, hold VOICE and speak into the Mac microphone. With a daemon that queues Gateway voice turns, record again after transcription and hear each answer in order when speech is enabled.
+- PEER VOICE / inbox first identifies Claude Code's peer-inbox route before recording. Select a supported status-only Antigravity session to bring its window forward on Mac when AgentDeck can identify it.
+- Detail returns to the list after 60 uninterrupted idle seconds. Open choices, recording and pending work keep it open.
+
+## 2026-12-04 — Apple 2.2.1 (iOS, iPadOS and Watch)
+
+- **iPhone Duo.** In book and tabletop positions, the Dashboard follows
+  the fold and keeps the attention card clear of the crease. [#800](https://github.com/puritysb/AgentDeck/pull/800)
+- **Apple Watch (included with the iPhone app).** See which sessions need
+  attention in the Watch app, complications and Smart Stack. Complications
+  can open the matching view and can show a saved snapshot while offline.
+  A paired iPhone can forward an update it has verified. Remote monitoring
+  stays read-only. [#845](https://github.com/puritysb/AgentDeck/pull/845)
+
+## 2026-12-04 — ESP32 2.1.1
 
 - **TRMNL 7.5-inch e-ink.** When one waiting session takes the whole panel,
   its ASCII question is set in 12 pt bold on up to six lines. Shorter cards
@@ -61,48 +137,90 @@ bumped, superseded by 1.0.17, and never published, so it exists only in git.
   `N NEED YOU` while a session waits for an answer. The page showed nothing
   for a waiting session before.
 
-- **Pixel displays (iDotMatrix, Pixoo, TC001).** The 3×5 `W` now has one low
-  bar. With two filled rows it read as `H`, so captions showed `HORK` and
-  `HAIT`.
-
-- **Session activity.** A command run from a path under a session-id directory
-  no longer shows as `Running` followed by a fragment of that id. The line
-  reads `Running`, or names the script when the path is complete. Node daemon;
-  the Mac daemon never included the path.
-
-- **macOS Dashboard.** Keep confirmed message deliveries in Work detail and
-  remove the separate message history, graph and aquarium message currents.
-  Dashboard and Work use the shared AgentDeck wordmark and header rule.
-
-- **CI wait.** A pull request whose checks include a skipped or neutral run
-  no longer stays at an unread CI state for as long as the agent watches it.
-  Those runs are left out of the verdict and the passed/total count, as
-  `gh pr checks` does; a cancelled run still withholds a verdict. The Node
-  daemon also reads a full page of checks, so commits with more than 30 are
-  covered. An unread wait now says WAIT in the aquarium as it does on deck
-  keys, without a question mark. Applies to the Node and Mac daemons, and to
-  the Mac and Android aquariums.
-
-- **Timeline.** An answer typed into a Codex question no longer appears as
-  its transport envelope with an internal call id and the question's JSON. The
-  row shows what the user typed. Applies to the Node and Mac daemons; rows
-  already stored keep their old text.
+- **TC001 firmware.** A corrected 3×5 `W` makes `WORK` and `WAIT`
+  readable on the LED matrix.
 
 - **T-Embed knob (experimental).** The knob now rests on a pager home instead
   of one session's card: a large `N NEED YOU`, `N WORKING` or `ALL CLEAR`, the
   oldest request's project and question, and eight dots in ring-LED order.
   One press opens a waiting request's card. Turning shows the session roster
-  as before, and an untouched list returns home after 20 seconds. Rendered in
-  the simulator; not yet flashed to a board.
+  as before, and an untouched list returns home after 20 seconds. Installed over USB on the lab board.
 - **T-Display-S3-Pro strip (experimental).** The strip now rests on a session
   board: one column per session, six across, with a state band and the
   session's current line. Tap a lane to open it in Focus. The rocker hints no
-  longer lose their last letter. Rendered in the simulator; not yet flashed.
+  longer lose their last letter. Installed over USB on the lab board.
 - **4.2-inch e-ink.** A waiting session's question wraps to as many lines as
   fit instead of being cut to one.
 
-## 2026-11-21 — Apple 2.2.2 (macOS draft)
+On the lab T-Embed and T-Display-S3-Pro, Wi-Fi OTA failed and USB installation succeeded. Use USB to install this update on those boards if OTA fails.
 
+## 2026-11-29 — Apple 2.2.4 (macOS)
+
+- **Hear when an agent needs permission.** In Settings, turn on **Play a
+  separate sound for permission requests** to hear the Mac alert when a new
+  request appears. This includes normally launched Claude Code sessions
+  when Claude reports a permission prompt. [#841](https://github.com/puritysb/AgentDeck/issues/841)
+- **Clearer Antigravity states.** Pending work shows as working, an
+  approval wait appears as needing input, and cancelled or failed steps
+  stop showing as active work. [#840](https://github.com/puritysb/AgentDeck/pull/840)
+- **More reliable OpenClaw health.** AgentDeck reads health from the connected
+  Gateway and retains its last confirmed status if a reply does not establish
+  the current state. [#839](https://github.com/puritysb/AgentDeck/pull/839)
+- **More reliable daemon handover.** The Mac app releases port 9120 when
+  the CLI daemon takes over, even if a device stops responding while its
+  WebSocket is closing. [#848](https://github.com/puritysb/AgentDeck/pull/848)
+
+## 2026-11-29 — npm 2.1.6
+
+- **Clearer Antigravity states.** Pending work shows as working, an approval
+  wait appears as needing input, and cancelled or failed steps stop showing as
+  active work. [#840](https://github.com/puritysb/AgentDeck/pull/840)
+- **Faster OpenClaw health checks.** The daemon checks the connected Gateway
+  directly. If the Gateway does not support that request or there is no live
+  connection, the fallback queries `openclaw health --json`. When the health
+  check cannot establish the current state, AgentDeck retains its last
+  confirmed status. [#839](https://github.com/puritysb/AgentDeck/pull/839)
+- Updated the native SQLite dependency used by the daemon.
+  [#828](https://github.com/puritysb/AgentDeck/pull/828)
+
+## 2026-11-25 — npm 2.1.5, Apple 2.2.3 (macOS)
+
+- **OpenCode 2.x.** Standalone OpenCode 2.x sessions are observed again. 2.x
+  rejected the previous observer plugin at load, so no session reached
+  AgentDeck and the process scan showed an extra idle session named after the
+  home folder. Observer plugin v8 loads under 2.x and 1.x. Reinstall it with
+  `agentdeck daemon install`, then restart OpenCode once. The Mac app updates
+  an observer it installed when it starts, unless the file was edited
+  ([#836](https://github.com/puritysb/AgentDeck/pull/836)). Approvals from a
+  device work on 2.x; questions stay display-only there.
+  [#832](https://github.com/puritysb/AgentDeck/pull/832)
+- **Background work for OpenCode and Antigravity.** OpenCode 2.x background
+  shells and subagents, and Antigravity background commands, count as
+  background work. A background `gh run watch` shows as a CI wait, as it does
+  for Claude Code and Codex. Node and Mac daemons.
+  [#832](https://github.com/puritysb/AgentDeck/pull/832)
+- **Antigravity project names.** A conversation is named after its own
+  workspace folder. An older conversation still running in a folder showed
+  as "Antigravity". Node and Mac daemons.
+  [#834](https://github.com/puritysb/AgentDeck/pull/834)
+- **Deck keys (Stream Deck, D200H).** Two Claude Code sessions in one project
+  read `epoch-of-tech #c4fe` instead of a second line of `-89 #c4fe`.
+  [#834](https://github.com/puritysb/AgentDeck/pull/834)
+- **Creature colors.** Antigravity draws its colored mark instead of a gray one
+  on the iDotMatrix, the Timebox and the IPS10 workspace. An off-duty Dot shows
+  a dimmed pearl on the Pixoo and matrix displays instead of a gray saucer
+  shape. [#833](https://github.com/puritysb/AgentDeck/pull/833)
+- **Android over USB.** The Node daemon alone owns the dashboard's ADB reverse
+  tunnels and repairs a stale mapping when a reserved USB device returns.
+  [#824](https://github.com/puritysb/AgentDeck/pull/824) (npm only)
+- **Vobot over TLS.** The Node daemon also delivers display power and dimming
+  state to compatible devices with the display-state permission, as the Mac
+  app did in 2.2.2. [#820](https://github.com/puritysb/AgentDeck/pull/820) (npm only)
+
+## 2026-11-21 — Apple 2.2.2 (macOS)
+
+- The Dashboard keeps the 2D aquarium and session creatures visible while the
+  3D scene starts or resumes. It switches to 3D after the scene starts updating.
 - Compatible dashboards connected over optional device TLS can receive
   display power and dimming state when the device has the display-state
   permission. [#820](https://github.com/puritysb/AgentDeck/pull/820)
@@ -110,7 +228,7 @@ bumped, superseded by 1.0.17, and never published, so it exists only in git.
   with the aquarium and attention flow. The English, Korean and Japanese
   listings each have seven screenshots. [#806](https://github.com/puritysb/AgentDeck/issues/806)
 
-## 2026-11-20 — Apple 2.2.1 (iOS TestFlight)
+## 2026-11-20 — iOS 2.2.1 TestFlight build history
 
 **Distribution as of November 21.** iOS build 12601 was uploaded to
 TestFlight. The public iPhone, iPad and Mac App Store version is 2.2.0.

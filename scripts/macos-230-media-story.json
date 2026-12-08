@@ -1,0 +1,1174 @@
+{
+  "note": "The Mac Studio capture uses Always Show on an external display and example sessions. The web opening also demonstrates a simulated MacBook notch with Claude usage relayed by Node. The Store demo shows Codex only. The live display uses horizontal usage bars with either one or two providers.",
+  "cutList": "scripts/macos-evergreen-media-cuts.json",
+  "films": {
+    "store-notch": {
+      "store": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "locales": [
+        "en",
+        "ko",
+        "ja"
+      ],
+      "output": "dist/mac-previews/{locale}/01-notch.mp4",
+      "mask": {
+        "menuBar": 0.0215,
+        "keep": [
+          0.4,
+          0.6
+        ]
+      },
+      "segments": [
+        {
+          "source": "raw:island.mov",
+          "start": 1.7,
+          "dur": 4.5,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              0.6,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              3.2,
+              2.1,
+              0.5,
+              0.0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.see",
+              "t0": 1.4
+            }
+          ],
+          "proof": "Always Show on a Mac Studio, session dots and a single horizontal Codex usage bar",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 7.95,
+          "dur": 4.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0.0
+            ],
+            [
+              0.9,
+              2.1,
+              0.5,
+              0.17
+            ],
+            [
+              4.0,
+              2.1,
+              0.5,
+              0.17
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.panel",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Expanded island: Codex usage card and session rows",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 15.9,
+          "dur": 3.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.22,
+              0.52
+            ],
+            [
+              1.9,
+              2.1,
+              0.22,
+              0.55
+            ],
+            [
+              3.0,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.needs",
+              "t0": 0.3,
+              "t1": 5.8
+            }
+          ],
+          "proof": "The waiting session's creature carries the question badge",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 18.9,
+          "dur": 1.5,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              1.5,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.needs",
+              "t0": -1,
+              "t1": 2.45
+            }
+          ],
+          "proof": "Needs-you notice opens by itself"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 20.4,
+          "dur": 1.0,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              1.0,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.needs",
+              "t0": -1,
+              "t1": 0.95
+            }
+          ],
+          "proof": "Panel lists the waiting session first; the row is chosen"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 21.4,
+          "dur": 5.5,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              0.8,
+              1.9,
+              0.5,
+              0.32
+            ],
+            [
+              5.5,
+              1.85,
+              0.5,
+              0.33
+            ]
+          ],
+          "captions": [
+            {
+              "key": "notch.jump",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Work opens on the waiting session's request, which then resumes"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 12,
+          "dur": 7.0,
+          "camera": [
+            [
+              0,
+              1.1,
+              0.5,
+              0.55
+            ],
+            [
+              6.5,
+              1.3,
+              0.5,
+              0.52
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.shared",
+              "t0": 0.6
+            }
+          ],
+          "proof": "Refreshed 2D aquarium composition",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 12,
+          "dur": 3.4,
+          "camera": [
+            [
+              0,
+              1.3,
+              0.5,
+              0.52
+            ],
+            [
+              3.5,
+              1.4,
+              0.5,
+              0.52
+            ]
+          ],
+          "title": {
+            "text": {
+              "en": {
+                "title": "AgentDeck",
+                "sub": "See every agent. Answer the one that needs you."
+              },
+              "ko": {
+                "title": "AgentDeck",
+                "sub": "모든 에이전트를 보고, 기다리는 세션에 바로 응답하세요."
+              },
+              "ja": {
+                "title": "AgentDeck",
+                "sub": "すべてのエージェントを見渡し、待っているセッションにすぐ応答。"
+              }
+            },
+            "eyebrow": "MAC APP STORE",
+            "fadeOut": false
+          },
+          "proof": "End card over live aquarium",
+          "fadeIn": 0
+        }
+      ],
+      "progress": false,
+      "eyebrow": "AGENTDECK"
+    },
+    "store-aquarium": {
+      "store": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "locales": [
+        "en",
+        "ko",
+        "ja"
+      ],
+      "output": "dist/mac-previews/{locale}/02-aquarium.mp4",
+      "mask": {
+        "menuBar": 0.0215,
+        "keep": [
+          0.4,
+          0.6
+        ]
+      },
+      "segments": [
+        {
+          "source": "raw:island.mov",
+          "start": 1.2,
+          "dur": 5.5,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              5.5,
+              1.25,
+              0.5,
+              0.53
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.shared",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Refreshed 2D aquarium, full Dashboard",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:notch-store.mov",
+          "start": 53.5,
+          "dur": 5.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.25,
+              0.56
+            ],
+            [
+              5.0,
+              2.1,
+              0.72,
+              0.56
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.creature",
+              "t0": 0.4
+            }
+          ],
+          "proof": "Creatures per agent kind",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:work-jump.mov",
+          "start": 0.2,
+          "dur": 3.5,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.21,
+              0.56
+            ],
+            [
+              3.5,
+              2.1,
+              0.23,
+              0.56
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.state",
+              "t0": 0.3
+            }
+          ],
+          "proof": "Question badge on the waiting session",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:work-jump.mov",
+          "start": 0.0,
+          "dur": 2.0,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.07,
+              0.17
+            ],
+            [
+              2.0,
+              2.1,
+              0.07,
+              0.18
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.devices",
+              "t0": 0.3,
+              "t1": 4.0
+            }
+          ],
+          "proof": "Dashboard session list"
+        },
+        {
+          "source": "raw:work-jump.mov",
+          "start": 2.0,
+          "dur": 2.0,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.92,
+              0.22
+            ],
+            [
+              2.0,
+              2.1,
+              0.92,
+              0.24
+            ]
+          ],
+          "captions": [
+            {
+              "key": "aquarium.devices",
+              "t0": -1,
+              "t1": 1.9
+            }
+          ],
+          "proof": "Usage & Services with connected devices"
+        },
+        {
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/{locale}/macOS/01-work-wide.png",
+          "dur": 4.5,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.47
+            ]
+          ],
+          "proof": "Released 2.1.1 Work capture (wide)",
+          "fadeIn": 0
+        },
+        {
+          "source": "repo:apple/appstore-submission/2.1.1/screenshots/{locale}/macOS/02-work-compact.png",
+          "dur": 4.0,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.47
+            ]
+          ],
+          "proof": "Released 2.1.1 Work capture (compact)",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 12,
+          "dur": 3.4,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              3.5,
+              1.1,
+              0.5,
+              0.5
+            ]
+          ],
+          "title": {
+            "text": {
+              "en": {
+                "title": "AgentDeck",
+                "sub": "Your agents, living in one aquarium."
+              },
+              "ko": {
+                "title": "AgentDeck",
+                "sub": "하나의 수조에서 살아 움직이는 에이전트."
+              },
+              "ja": {
+                "title": "AgentDeck",
+                "sub": "ひとつの水槽で生きるエージェントたち。"
+              }
+            },
+            "eyebrow": "MAC APP STORE",
+            "fadeOut": false
+          },
+          "proof": "End card over live aquarium",
+          "fadeIn": 0
+        }
+      ],
+      "progress": false,
+      "eyebrow": "AGENTDECK"
+    },
+    "web-intro": {
+      "size": [
+        1920,
+        1080
+      ],
+      "locales": [
+        "en"
+      ],
+      "progress": false,
+      "output": "docs/media/current/agentdeck-230-mac.mp4",
+      "vtt": "docs/media/current/agentdeck-230-mac.{locale}.vtt",
+      "vttLocales": [
+        "en",
+        "ko",
+        "ja"
+      ],
+      "mask": {
+        "menuBar": 0.0215,
+        "keep": [
+          0.4,
+          0.6
+        ]
+      },
+      "segments": [
+        {
+          "source": "raw:web-notch.mov",
+          "start": 0.5,
+          "dur": 4.0,
+          "camera": [
+            [
+              0,
+              1.05,
+              0.5,
+              0.5
+            ],
+            [
+              4.0,
+              1.15,
+              0.5,
+              0.5
+            ]
+          ],
+          "title": {
+            "text": {
+              "en": {
+                "title": "Which agent needs you?",
+                "sub": "See the request and return to the right session."
+              },
+              "ko": {
+                "title": "어느 에이전트가 기다리고 있을까요?",
+                "sub": "요청을 확인하고 해당 세션으로 바로 돌아가세요."
+              },
+              "ja": {
+                "title": "返事を待っているのはどのエージェント？",
+                "sub": "リクエストを確認して、元のセッションに戻れます。"
+              }
+            },
+            "eyebrow": "AGENTDECK FOR MAC",
+            "fadeIn": false,
+            "fadeOut": false
+          },
+          "proof": "Title over the relay-usage take",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:web-notch.mov",
+          "start": 4.5,
+          "dur": 6.0,
+          "camera": [
+            [
+              0,
+              1.15,
+              0.5,
+              0.5
+            ],
+            [
+              2.2,
+              2.1,
+              0.5,
+              0.0
+            ],
+            [
+              6.0,
+              2.1,
+              0.51,
+              0.0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.rows",
+              "t0": 2.4
+            }
+          ],
+          "proof": "Two usage rows (Claude, Codex) with each agent's creature",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:web-notch.mov",
+          "start": 11.0,
+          "dur": 7.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0.0
+            ],
+            [
+              2.2,
+              2.1,
+              0.5,
+              0.0
+            ],
+            [
+              3.0,
+              2.1,
+              0.5,
+              0.17
+            ],
+            [
+              7.0,
+              2.1,
+              0.5,
+              0.17
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.panel",
+              "t0": 2.6
+            }
+          ],
+          "proof": "Hover row, then the expanded island with Claude and Codex cards",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 15.9,
+          "dur": 3.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.22,
+              0.52
+            ],
+            [
+              1.9,
+              2.1,
+              0.22,
+              0.55
+            ],
+            [
+              3.0,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.needs",
+              "t0": 0.3,
+              "t1": 5.8
+            }
+          ],
+          "proof": "Store-feed take: the waiting creature",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 18.9,
+          "dur": 1.5,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              1.5,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.needs",
+              "t0": -1,
+              "t1": 2.45
+            }
+          ],
+          "proof": "Needs-you notice opens by itself"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 20.4,
+          "dur": 1.0,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              1.0,
+              2.1,
+              0.5,
+              0
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.needs",
+              "t0": -1,
+              "t1": 0.95
+            }
+          ],
+          "proof": "Panel lists the waiting session first; the row is chosen"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 21.4,
+          "dur": 5.5,
+          "fadeIn": 0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.5,
+              0
+            ],
+            [
+              0.8,
+              1.9,
+              0.5,
+              0.32
+            ],
+            [
+              5.5,
+              1.85,
+              0.5,
+              0.33
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.jump",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Work opens on the waiting session's request, which then resumes"
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 12,
+          "dur": 7.5,
+          "camera": [
+            [
+              0,
+              1.1,
+              0.5,
+              0.55
+            ],
+            [
+              7.0,
+              1.3,
+              0.5,
+              0.52
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.shared",
+              "t0": 0.6
+            }
+          ],
+          "proof": "Refreshed 2D aquarium composition",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:notch-store.mov",
+          "start": 53.5,
+          "dur": 5.0,
+          "camera": [
+            [
+              0,
+              2.1,
+              0.25,
+              0.56
+            ],
+            [
+              5.0,
+              2.1,
+              0.72,
+              0.56
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.creature",
+              "t0": 0.4
+            }
+          ],
+          "proof": "Creatures per agent kind",
+          "fadeIn": 0
+        },
+        {
+          "source": "repo:docs/media/aquarium-180-showcase.mp4",
+          "start": 6.0,
+          "dur": 6.0,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.45
+            ],
+            [
+              6.0,
+              1.15,
+              0.5,
+              0.42
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.ipad",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Existing published iPad 3D aquarium showcase (docs/media)",
+          "fadeIn": 0
+        },
+        {
+          "source": "repo:docs/media/setup-full.jpg",
+          "dur": 5.5,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              5.5,
+              1.25,
+              0.45,
+              0.55
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.desk",
+              "t0": 0.5
+            }
+          ],
+          "proof": "Existing desk photograph, September 28, 2026",
+          "fadeIn": 0
+        },
+        {
+          "source": "repo:docs/media/d200h-hero.jpg",
+          "dur": 3.5,
+          "camera": [
+            [
+              0,
+              1.15,
+              0.5,
+              0.5
+            ],
+            [
+              3.5,
+              1.3,
+              0.5,
+              0.45
+            ]
+          ],
+          "captions": [
+            {
+              "key": "web.desk",
+              "t0": -1,
+              "t1": 3.4
+            }
+          ],
+          "proof": "Existing Ulanzi D200H photograph (docs/media)",
+          "fadeIn": 0
+        },
+        {
+          "source": "raw:island.mov",
+          "start": 12,
+          "dur": 4.5,
+          "camera": [
+            [
+              0,
+              1.0,
+              0.5,
+              0.5
+            ],
+            [
+              4.5,
+              1.1,
+              0.5,
+              0.5
+            ]
+          ],
+          "title": {
+            "text": {
+              "en": {
+                "title": "AgentDeck",
+                "sub": "puritysb.github.io/AgentDeck"
+              },
+              "ko": {
+                "title": "AgentDeck",
+                "sub": "puritysb.github.io/AgentDeck"
+              },
+              "ja": {
+                "title": "AgentDeck",
+                "sub": "puritysb.github.io/AgentDeck"
+              }
+            },
+            "eyebrow": "MAC APP STORE",
+            "fadeOut": false
+          },
+          "proof": "End card",
+          "fadeIn": 0
+        }
+      ],
+      "eyebrow": "AGENTDECK"
+    }
+  },
+  "captions": {
+    "notch.see": {
+      "en": {
+        "title": "Your sessions on any display",
+        "sub": "Choose Always Show and pick a monitor, even without a notch."
+      },
+      "ko": {
+        "title": "원하는 화면에서 세션 확인",
+        "sub": "노치가 없는 Mac에서도 Always Show를 켜고 모니터를 선택하세요."
+      },
+      "ja": {
+        "title": "好きな画面でセッションを確認",
+        "sub": "ノッチがなくても、Always Show で表示先を選べます。"
+      }
+    },
+    "notch.panel": {
+      "en": {
+        "title": "One click for sessions and usage",
+        "sub": "Every session and usage window opens from the notch."
+      },
+      "ko": {
+        "title": "클릭 한 번에 세션과 사용량",
+        "sub": "모든 세션과 사용량 창이 노치에서 열립니다."
+      },
+      "ja": {
+        "title": "クリックひとつでセッションと使用量",
+        "sub": "すべてのセッションと使用量をノッチから。"
+      }
+    },
+    "notch.needs": {
+      "en": {
+        "title": "See who needs an answer",
+        "sub": "The island opens on your chosen display when a session needs you."
+      },
+      "ko": {
+        "title": "답을 기다리는 세션을 바로 확인",
+        "sub": "응답이 필요하면 선택한 모니터에서 아일랜드가 열립니다."
+      },
+      "ja": {
+        "title": "返事を待つセッションを確認",
+        "sub": "応答が必要になると、選んだ画面でアイランドが開きます。"
+      }
+    },
+    "notch.jump": {
+      "en": {
+        "title": "Go straight to the request",
+        "sub": "Open the waiting session's details in Work."
+      },
+      "ko": {
+        "title": "요청으로 바로 이동",
+        "sub": "기다리는 세션의 내용을 Work에서 확인하세요."
+      },
+      "ja": {
+        "title": "リクエストへすぐ移動",
+        "sub": "待機中のセッションの詳細を Work で確認。"
+      }
+    },
+    "aquarium.shared": {
+      "en": {
+        "title": "One shared aquarium",
+        "sub": "Sessions swim with room to spare and rest on the sand."
+      },
+      "ko": {
+        "title": "모두가 함께 헤엄치는 수조",
+        "sub": "세션은 겹치지 않게 헤엄치고, 쉴 때는 모래 위에 내려앉습니다."
+      },
+      "ja": {
+        "title": "みんなで泳ぐひとつの水槽",
+        "sub": "セッションは重ならずに泳ぎ、休むときは砂の上へ。"
+      }
+    },
+    "aquarium.creature": {
+      "en": {
+        "title": "A creature for every agent",
+        "sub": "Claude, Codex, OpenCode, OpenClaw and more."
+      },
+      "ko": {
+        "title": "에이전트마다 고유한 크리처",
+        "sub": "Claude, Codex, OpenCode, OpenClaw 등."
+      },
+      "ja": {
+        "title": "エージェントごとのクリーチャー",
+        "sub": "Claude、Codex、OpenCode、OpenClaw など。"
+      }
+    },
+    "aquarium.state": {
+      "en": {
+        "title": "Working, waiting or resting",
+        "sub": "A question badge marks the session that needs you."
+      },
+      "ko": {
+        "title": "작업, 대기, 휴식을 한눈에",
+        "sub": "물음표 배지가 응답이 필요한 세션을 알려 줍니다."
+      },
+      "ja": {
+        "title": "作業中・待機・休憩がひと目で",
+        "sub": "応答が必要なセッションにはクエスチョンバッジ。"
+      }
+    },
+    "aquarium.devices": {
+      "en": {
+        "title": "Sessions, usage and devices",
+        "sub": "Your sessions, Codex usage and connected displays beside the water."
+      },
+      "ko": {
+        "title": "세션, 사용량, 기기를 함께",
+        "sub": "세션 목록, Codex 사용량, 연결된 기기가 수조 옆에 있습니다."
+      },
+      "ja": {
+        "title": "セッション・使用量・デバイス",
+        "sub": "セッション、Codex の使用量、接続中のデバイスを水槽の横に。"
+      }
+    },
+    "web.rows": {
+      "en": {
+        "title": "Check usage at a glance",
+        "sub": "See Claude and Codex beside the notch."
+      },
+      "ko": {
+        "title": "사용량을 한눈에",
+        "sub": "노치 옆에서 Claude와 Codex 사용량을 확인하세요."
+      },
+      "ja": {
+        "title": "使用量をひと目で確認",
+        "sub": "ノッチの横にClaudeとCodexの使用量が並びます。"
+      }
+    },
+    "web.ipad": {
+      "en": {
+        "title": "Leave your Mac screen free",
+        "sub": "Follow the same sessions on iPad in 3D."
+      },
+      "ko": {
+        "title": "Mac 화면은 작업에 집중",
+        "sub": "iPad의 3D 수조에서 같은 세션을 살펴보세요."
+      },
+      "ja": {
+        "title": "Macの画面は作業に使う",
+        "sub": "同じセッションをiPadの3D水槽で確認できます。"
+      }
+    },
+    "web.desk": {
+      "en": {
+        "title": "Put sessions on your desk",
+        "sub": "Check progress on a display or answer from a keypad."
+      },
+      "ko": {
+        "title": "책상에서도 이어지는 작업",
+        "sub": "디스플레이로 진행 상황을 보고 키패드로 요청에 답하세요."
+      },
+      "ja": {
+        "title": "デスクからセッションを確認",
+        "sub": "ディスプレイで進み具合を確認し、キーパッドから応答できます。"
+      }
+    },
+    "web.panel": {
+      "en": {
+        "title": "Find the session that needs you",
+        "sub": "Click the notch to see waiting sessions first."
+      },
+      "ko": {
+        "title": "대기 중인 세션부터 확인",
+        "sub": "노치를 누르면 응답이 필요한 세션이 맨 위에 표시됩니다."
+      },
+      "ja": {
+        "title": "返事を待つセッションを確認",
+        "sub": "ノッチをクリックすると、返事が必要なセッションが先頭に並びます。"
+      }
+    },
+    "web.needs": {
+      "en": {
+        "title": "Use any display",
+        "sub": "On a Mac without a notch, choose Always Show and select a display."
+      },
+      "ko": {
+        "title": "노치가 없는 Mac에서도",
+        "sub": "Always Show를 켜고 알림을 받을 모니터를 선택하세요."
+      },
+      "ja": {
+        "title": "ノッチのない Mac でも",
+        "sub": "Always Show を選び、通知を表示する画面を指定します。"
+      }
+    },
+    "web.jump": {
+      "en": {
+        "title": "Go straight to the request",
+        "sub": "Select the session to open its question in Work."
+      },
+      "ko": {
+        "title": "질문이 있는 곳으로 바로 이동",
+        "sub": "세션을 선택하면 Work에서 해당 질문이 열립니다."
+      },
+      "ja": {
+        "title": "質問に直接移動",
+        "sub": "セッションを選ぶと、Workにその質問が表示されます。"
+      }
+    },
+    "web.shared": {
+      "en": {
+        "title": "Keep an eye on every session",
+        "sub": "An amber badge means a session needs you."
+      },
+      "ko": {
+        "title": "수조에서 전체 진행 상황 확인",
+        "sub": "응답을 기다리는 세션에는 호박색 배지가 나타납니다."
+      },
+      "ja": {
+        "title": "水槽で全体の進み具合を確認",
+        "sub": "返事を待つセッションには琥珀色のバッジが付きます。"
+      }
+    },
+    "web.creature": {
+      "en": {
+        "title": "Recognize each agent",
+        "sub": "Claude, Codex and OpenClaw each have their own creature."
+      },
+      "ko": {
+        "title": "크리처로 구별하는 에이전트",
+        "sub": "Claude, Codex, OpenClaw를 생김새로 구분하세요."
+      },
+      "ja": {
+        "title": "姿でエージェントを見分ける",
+        "sub": "Claude、Codex、OpenClawにはそれぞれの姿があります。"
+      }
+    }
+  }
+}

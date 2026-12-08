@@ -3,6 +3,38 @@
 This directory contains prepared media and dated prior submission assets. Select
 the appropriate release set before uploading.
 
+## macOS 2.3.0 selected set: notch island and refreshed aquarium (prepared 2026-12-06)
+
+[Selection and SHA-256 provenance](media-2.3.0-selection.json) pins, per locale,
+ten screenshots and three App Previews, the maximum App Store Connect accepts:
+
+- Screenshots: four new 2.3.0 captures (`macos-230/screenshots/<locale>/macOS/`:
+  the notch notice, the expanded island, the waiting request in Work, and the
+  refreshed aquarium), followed by the four retained `macos-next` captures
+  (attention, devices, CI context, native attention) and the two released
+  2.1.1 Work captures. The new aquarium capture replaces `macos-next`
+  `01-aquarium`, which shows the earlier composition.
+- Previews: `macos-230/previews/<locale>/01-notch.mp4` and `02-aquarium.mp4`
+  (29.9 s each, localized captions), then the retained shared
+  `macos-next/previews/macOS/agentdeck-aquarium.mp4`.
+
+[The replacement cut list](macos-230/media-cuts.json) records the two new previews
+for each language. The edits omit release numbers and callout rings, limit zoom
+to preserve text detail, and use the corresponding language for both Work views.
+The new build replaces the first four screenshots and two localized previews per language. It keeps the third preview and the six remaining screenshots.
+Keep these files with their submission. To prepare new previews, run
+`python3 scripts/assemble-macos-230-media.py <raw-dir> store-notch store-aquarium`
+from the repository root. The [story](../../scripts/macos-230-media-story.json)
+writes six localized videos to `dist/mac-previews/<locale>/` and records
+[source and output hashes](../../scripts/macos-evergreen-media-cuts.json).
+The raw takes stay local. Review the new files before selecting them for a release.
+
+The replacement capture runs on a Mac Studio with **Session island → Always Show**
+and a local demo feed. The external display has no camera cutout. The island
+shows the Codex usage bar, opens for a waiting session and leads to its request
+in Work. The web introduction also retains a simulated MacBook notch with
+two usage rows. The menu bar outside the island is masked in both edits.
+
 ## 2.0.0 selected submission set
 
 [Selection and SHA-256 provenance](media-2.0.0-selection.json) identifies the 36

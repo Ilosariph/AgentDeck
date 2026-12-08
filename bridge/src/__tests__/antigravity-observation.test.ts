@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { ANTIGRAVITY_POLICY as P } from '../antigravity-policy.generated.js';
 import { outputs } from '../../../scripts/generate-antigravity-observation.mjs';
-import { observeAntigravityTranscript, scanAntigravityRoot } from '../antigravity-observation.js';
+import { antigravityProjectNames, observeAntigravityTranscript, scanAntigravityRoot } from '../antigravity-observation.js';
 import { bindAntigravityOwners, collectAntigravitySessions, dedupeObservedSessions, PassiveSessionObserver } from '../passive-observer.js';
 
 interface Vector { name: string; conversationId: string; raw: string; modifiedAtMs: number; nowMs: number }
@@ -76,9 +76,18 @@ describe('Antigravity evidence contract', () => {
       expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('processing');
       expect(readFileSync(fixture.path)).toEqual(before);
       expect((await collectAntigravitySessions([dir], v.nowMs))[0].state).toBe('processing');
+      fixture.db.prepare('UPDATE steps SET status=1 WHERE idx=2').run(); fixture.stamp();
+      expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('processing');
       fixture.db.prepare('UPDATE steps SET status=3 WHERE idx=2').run(); fixture.stamp();
       expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('idle');
+      fixture.db.prepare('UPDATE steps SET status=6 WHERE idx=2').run(); fixture.stamp();
+      expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('idle');
+      fixture.db.prepare('UPDATE steps SET status=7 WHERE idx=2').run(); fixture.stamp();
+      expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('idle');
       fixture.db.prepare('UPDATE steps SET status=9 WHERE idx=2').run(); fixture.stamp();
+      expect(scanAntigravityRoot(dir, v.nowMs).observations[0].state).toBe('awaiting_permission');
+      expect((await collectAntigravitySessions([dir], v.nowMs))[0].state).toBe('awaiting_permission');
+      fixture.db.prepare('UPDATE steps SET status=99 WHERE idx=2').run(); fixture.stamp();
       expect(scanAntigravityRoot(dir, v.nowMs).observations[0].status).toBe('unknown');
       expect(await collectAntigravitySessions([dir], v.nowMs)).toEqual([]);
     } finally { fixture.db.close(); rmSync(dir, { recursive: true, force: true }); }
@@ -91,6 +100,9 @@ describe('Antigravity evidence contract', () => {
     expect(byName['new-turn'].currentTurnId).not.toBe(byName['fresh-running'].currentTurnId);
     expect(byName['rotation-reused-index'].currentTurnId).not.toBe(byName['fresh-running'].currentTurnId);
     expect(byName['historical-running-then-done'].state).toBe('idle');
+    // A background command stays listed until its own task message; timers are not work.
+    expect(byName['background-tasks'].backgroundTasks).toEqual([{ id: 'conversation-A/task-1', command: 'gh run watch 123 --exit-status' }]);
+    expect(byName['fresh-running'].backgroundTasks).toBeUndefined();
     for (const name of ['unknown-step', 'missing-time', 'partial-tail', 'unsupported-id', 'no-user-identity', 'boolean-index-last']) {
       expect(byName[name].status, name).toBe('unknown'); expect(byName[name].state, name).toBeUndefined();
     }
@@ -105,6 +117,18 @@ describe('Antigravity evidence contract', () => {
       mkdirSync(join(dir, 'cache')); writeFileSync(join(dir, 'cache', 'last_conversations.json'), JSON.stringify({ '/work/project': vectors[0].conversationId }));
       const first = await collectAntigravitySessions([dir], vectors[0].nowMs);
       expect(first).toHaveLength(1); expect(first[0].pid).toBe(0); expect(first[0].projectName).toBe('project');
+      // last_conversations keeps only the newest conversation per folder; the
+      // conversation's own WorkspaceURIs still names an older one (epoch-of-tech).
+      writeFileSync(join(dir, 'cache', 'last_conversations.json'), JSON.stringify({ '/work/epoch-of-tech': 'newer-conversation' }));
+      writeFileSync(join(dir, 'cache', 'conversation_metadata.json'), JSON.stringify({ conversations: {
+        [vectors[0].conversationId]: { summary: { WorkspaceURIs: ['file:///work/epoch-of-tech'] } },
+        'two-roots': { summary: { WorkspaceURIs: ['file:///a', 'file:///b'] } },
+        'remote': { summary: { WorkspaceURIs: ['https://example.com/x'] } },
+      } }));
+      expect(antigravityProjectNames(dir)).toEqual({ [vectors[0].conversationId]: 'epoch-of-tech', 'newer-conversation': 'epoch-of-tech' });
+      expect((await collectAntigravitySessions([dir], vectors[0].nowMs))[0].projectName).toBe('epoch-of-tech');
+      writeFileSync(join(dir, 'cache', 'last_conversations.json'), JSON.stringify({ '/work/project': vectors[0].conversationId }));
+      rmSync(join(dir, 'cache', 'conversation_metadata.json'));
       expect((await collectAntigravitySessions([dir], vectors[0].nowMs + 1000))[0].startedAt).toBe(first[0].startedAt);
       expect(dedupeObservedSessions(first, [{ ...first[0], id: vectors[0].conversationId }], [])).toHaveLength(0);
       const outside = join(dir, 'outside.jsonl'); writeFileSync(outside, vectors[0].raw);
@@ -124,7 +148,16 @@ describe('Antigravity evidence contract', () => {
       const native = JSON.parse(execFileSync(binary, { input: JSON.stringify(vectors), encoding: 'utf8', timeout: 15000 }));
       expect(native).toEqual(vectors.map(observe));
       source(dir, vectors[0]);
+      mkdirSync(join(dir, 'cache'), { recursive: true });
+      writeFileSync(join(dir, 'cache', 'last_conversations.json'), JSON.stringify({ '/work/epoch-of-tech': 'newer-conversation', '/work/other': 'only-last' }));
+      writeFileSync(join(dir, 'cache', 'conversation_metadata.json'), JSON.stringify({ conversations: {
+        [vectors[0].conversationId]: { summary: { WorkspaceURIs: ['file:///work/epoch-of-tech'] } },
+        'only-last': { summary: { WorkspaceURIs: ['file:///a', 'file:///b'] } },
+        'spaced': { summary: { WorkspaceURIs: ['file:///work/my%20game'] } },
+      } }));
       const scan = JSON.parse(execFileSync(binary, [dir, String(vectors[0].nowMs)], { encoding: 'utf8', timeout: 15000 }));
+      expect(scan.projects).toEqual(antigravityProjectNames(dir));
+      expect(scan.projects.spaced).toBe('my game');
       delete scan.projects;
       expect(scan).toEqual(scanAntigravityRoot(dir, vectors[0].nowMs));
       for (const hasNewUser of [true, false]) {
@@ -179,9 +212,20 @@ describe('Antigravity evidence contract', () => {
         fixture.db.prepare('UPDATE steps SET metadata=? WHERE idx=2').run(timestamp(v.nowMs));
         compare('processing', 'database_step_evidence');
         compare('stale', 'unconfirmed_work', v.nowMs + P.activeWindowMs + 1);
+        fixture.db.prepare('UPDATE steps SET status=1 WHERE idx=2').run();
+        compare('processing', 'database_step_evidence');
         fixture.db.prepare('UPDATE steps SET status=3 WHERE idx=2').run();
         compare('idle', 'database_step_evidence');
+        fixture.db.prepare('UPDATE steps SET status=6 WHERE idx=2').run();
+        compare('idle', 'database_step_evidence');
+        fixture.db.prepare('UPDATE steps SET status=7 WHERE idx=2').run();
+        compare('idle', 'database_step_evidence');
         fixture.db.prepare('UPDATE steps SET status=9 WHERE idx=2').run();
+        compare('awaiting_permission', 'database_step_evidence');
+        // Waiting for human approval stays visible past activeWindowMs until rosterWindowMs.
+        compare('awaiting_permission', 'database_step_evidence', v.nowMs + P.activeWindowMs + 1);
+        compare('stale', 'history', v.nowMs + P.rosterWindowMs + 1);
+        fixture.db.prepare('UPDATE steps SET status=99 WHERE idx=2').run();
         compare('unknown', 'unknown_activity_status');
         fixture.db.prepare('UPDATE steps SET status=8 WHERE idx=2').run();
         fixture.db.prepare('UPDATE trajectory_meta SET cascade_id=?').run('other-conversation');

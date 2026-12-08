@@ -4,6 +4,7 @@ enum AntigravityPolicy {
     static let headBytes = 65536
     static let tailBytes = 524288
     static let metadataBytes = 131072
+    static let conversationMetadataBytes = 4194304
     static let maxDirectories = 256
     static let maxSessions = 32
     static let maxTurns = 64
@@ -21,8 +22,9 @@ enum AntigravityPolicy {
     static let activityStepWindow = 4096
     static let activityMetadataBytes = 16384
     static let activityUserStepType = 14
-    static let activityWorkingStatuses = [2,8]
-    static let activityIdleStatuses = [3]
+    static let activityWorkingStatuses = [1,2,8]
+    static let activityWaitingStatuses = [9]
+    static let activityIdleStatuses = [3,6,7]
     static let activityCreatedAtField = 1
     static let activityProtoFields = 128
     static let activityTimestampPrecisionMs = 1000
@@ -36,5 +38,10 @@ enum AntigravityPolicy {
     static let activitySchemaColumns = 64
     static let activityWalHeaderBytes = 32
     static let activityColdMaxBytes = 67108864
+    static let backgroundToolTypes = ["RUN_COMMAND"]
+    static let backgroundStartPattern = #"running as a background task with task id: ([^\s]{1,256})"#
+    static let backgroundCommandPattern = #"\nTask Description: ([^\n]{1,4096})"#
+    static let backgroundEndPatterns = ["\\bsender=([^\\s]{1,256}) priority=","Task \"([^\"\\s]{1,256})\" cancelled\\.","\\nTask: ([^\\s]{1,256})\\nStatus: (?!RUNNING\\b)[A-Z]"]
+    static let maxBackgroundItems = 32
 }
 #endif

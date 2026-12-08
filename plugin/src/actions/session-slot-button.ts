@@ -74,6 +74,12 @@ export function initSessionSlots(
   callback: (action: ReturnType<typeof manager.handleSlotPress>) => void,
 ): void {
   onSlotAction = callback;
+  setInterval(() => {
+    if (daemonConnected && manager.idleReturnDue()) {
+      dlog('SesSlot', 'idle detail returned to list');
+      callback({ action: 'exit-detail' });
+    }
+  }, 1000).unref();
 }
 
 export function updateSessionSlotSessions(sessions: SessionInfo[], dot?: import('@agentdeck/shared').DotDeckSnapshot | null): void {
@@ -249,7 +255,7 @@ function refreshAll(): void {
       const entry = slotMap.get(id);
       if (entry == null) continue;
       const act = streamDeck.actions.getActionById(id);
-      if (!act) continue;
+      if (!act?.isKey()) continue;
       void act.setImage(svgToDataUrl(renderDisconnectedSlot(getDisconnectedSlotConfig(entry.slot, entry.layout)))).catch(() => {});
     }
     stopAnimation();
@@ -268,7 +274,7 @@ function refreshAll(): void {
     const entry = slotMap.get(id);
     if (entry == null) continue;
     const act = streamDeck.actions.getActionById(id);
-    if (!act) continue;
+    if (!act?.isKey()) continue;
 
     const config = manager.getSlotConfig(entry.slot, entry.layout);
     if (config.type === 'session' && config.session) liveSessionIds.add(config.session.id);
@@ -328,14 +334,15 @@ function renderSlotSvg(config: SessionSlotConfig, _slot: number, layout?: DeckLa
 @action({ UUID: 'bound.serendipity.agentdeck.session-slot' })
 export class SessionSlotButtonAction extends SingletonAction {
   override async onWillAppear(ev: WillAppearEvent): Promise<void> {
+    if (!ev.action.isKey()) return;
     const id = ev.action.id;
     if (!actionIds.includes(id)) {
       actionIds.push(id);
     }
 
     // Auto-detect physical slot from coordinates and actual device key grid.
-    const col = (ev.payload as any)?.coordinates?.column ?? 0;
-    const row = (ev.payload as any)?.coordinates?.row ?? 0;
+    const col = ev.action.coordinates?.column ?? 0;
+    const row = ev.action.coordinates?.row ?? 0;
     const layout = layoutForEvent(ev);
     const slot = row * layout.columns + col;
     slotMap.set(id, { slot, layout });
@@ -367,6 +374,7 @@ export class SessionSlotButtonAction extends SingletonAction {
       return;
     }
 
+    manager.idleReturn.reset();
     const result = manager.handleSlotPress(slot, layout);
     dlog('SesSlot', `keyDown: slot=${slot} action=${result.action}`);
 
